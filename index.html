@@ -795,6 +795,7 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
       <div class="op-topbar"><div><div class="op-h1">Ogohlantirishlar</div><div class="op-sub">Diqqat talab qiladigan zayavkalar soni</div></div></div>
       <div id="op-ogoBanner"></div>
       <div class="op-stats" id="op-ogoCards"></div>
+      <div id="op-ogoUzoq" style="margin-top:18px;"></div>
     </div>
 
     <div class="op-page" id="op-page-profil">
@@ -3448,10 +3449,35 @@ function renderOpOgohlantirish(){
   var now = Date.now();
   var c = {Yangi:0,Diagnostika:0,Kelishildi:0,Jarayonda:0,Yakun:0};
   var eskiYangi = 0; // 1 kundan ko'p turgan "Yangi" zayavkalar
+  var uzoqTurgan = []; // 10 kundan ortiq servisda turgan (hali mijozga topshirilmagan) mashinalar
   list.forEach(function(o){
     if (c[o.status]!==undefined) c[o.status]++;
     if (o.status==='Yangi' && o.ts && (now-o.ts) > 86400000) eskiYangi++;
+    var kelgan = o.ts||0;
+    if (kelgan && !o.topshirilganSana) {
+      var kun = Math.floor((now-kelgan)/86400000);
+      if (kun > 10) uzoqTurgan.push({o:o, kun:kun});
+    }
   });
+  uzoqTurgan.sort(function(a,b){ return b.kun-a.kun; });
+  var uzoqEl = document.getElementById('op-ogoUzoq');
+  if (uzoqEl) {
+    if (uzoqTurgan.length) {
+      uzoqEl.innerHTML = '<div style="background:#FFEBEE;border:1.5px solid #EF9A9A;border-radius:14px;padding:16px 18px;margin-bottom:10px;font-weight:800;color:#B71C1C;">🚗 '+uzoqTurgan.length+" ta mashina 10 kundan ortiq servisda turibdi — mijozga xabar bering yoki jarayonni tezlashtiring!</div>"+
+        '<div class="op-panel"><table style="width:100%;border-collapse:collapse;font-size:12.5px;"><thead><tr style="background:var(--cream,#FFF8E1);text-align:left;"><th style="padding:10px;">ID</th><th style="padding:10px;">Mijoz</th><th style="padding:10px;">Avtomobil</th><th style="padding:10px;">Status</th><th style="padding:10px;text-align:right;">Necha kun</th><th style="padding:10px;"></th></tr></thead><tbody>'+
+        uzoqTurgan.map(function(r){
+          var o=r.o;
+          var st = OP_LABELS[o.status]||{l:o.status,c:''};
+          return '<tr style="border-top:1px solid #eee;"><td style="padding:10px;font-family:Space Mono,monospace;color:var(--yellow-deep);">'+o.id+'</td>'+
+            '<td style="padding:10px;"><b>'+(o.ismi||'—')+'</b></td><td style="padding:10px;">'+(o.mashina||'—')+'</td>'+
+            '<td style="padding:10px;"><span class="op-badge '+st.c+'">'+st.l+'</span></td>'+
+            '<td style="padding:10px;text-align:right;font-weight:800;color:#B71C1C;">'+r.kun+' kun</td>'+
+            '<td style="padding:10px;"><button class="op-viewbtn" onclick="openDet(\''+o.id+'\')">👁</button></td></tr>';
+        }).join('')+'</tbody></table></div>';
+    } else {
+      uzoqEl.innerHTML = '<div style="background:#E8F5E9;border:1.5px solid #A5D6A7;border-radius:14px;padding:16px 18px;font-weight:800;color:#2E7D32;">✅ 10 kundan ortiq turgan mashina yo\'q.</div>';
+    }
+  }
   var bannerEl = document.getElementById('op-ogoBanner');
   if (bannerEl) {
     if (c.Yangi > 0) {
