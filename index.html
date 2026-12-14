@@ -987,13 +987,17 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
     <div class="rh-page" id="rh-page-hisobotlar">
       <div class="rh-topbar">
         <div><div class="rh-h1">Hisobotlar</div><div class="rh-sub">Oylik hisobotni Excel (.xlsx) formatida yuklab oling</div></div>
-        <div class="rh-filters">
-          <select id="rh-hbOy">
+        <div class="rh-filters" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <select id="rh-hbOy" onchange="document.getElementById('rh-hbDan').value='';document.getElementById('rh-hbGacha').value='';">
           </select>
+          <span style="font-size:11px;color:var(--muted);">yoki sana oralig'i:</span>
+          <input type="date" id="rh-hbDan" style="padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:12px;font-family:Nunito,sans-serif;">
+          <span style="font-size:11px;color:var(--muted);">—</span>
+          <input type="date" id="rh-hbGacha" style="padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:12px;font-family:Nunito,sans-serif;">
         </div>
       </div>
       <div class="rh-hb-cards">
-        <div class="rh-hb-card" onclick="rhDownloadReport()"><div class="rh-hb-ic">📊</div><div class="rh-hb-nm">Oylik hisobot (Excel)</div><div class="rh-hb-sub">Buyurtmalar + Usta Haqqi — 2 varaq</div></div>
+        <div class="rh-hb-card" onclick="rhDownloadReport()"><div class="rh-hb-ic">📊</div><div class="rh-hb-nm">Hisobot (Excel)</div><div class="rh-hb-sub">Buyurtmalar + Usta Haqqi — 2 varaq</div></div>
         <div class="rh-hb-card" onclick="rhGo('ustalar', document.querySelector('.rh-nlink[data-p=ustalar]'))"><div class="rh-hb-ic">👨‍🔧</div><div class="rh-hb-nm">Ustalar hisoboti</div><div class="rh-hb-sub">30% bilan birga (joriy holat)</div></div>
         <div class="rh-hb-card" onclick="rhGo('filiallar', document.querySelector('.rh-nlink[data-p=filiallar]'))"><div class="rh-hb-ic">🏢</div><div class="rh-hb-nm">Filiallar hisoboti</div><div class="rh-hb-sub">Filial kesimida (joriy holat)</div></div>
       </div>
@@ -3983,12 +3987,22 @@ function renderRhFilialTable(){
 
 // ═══ OYLIK HISOBOT (Excel, 2 varaq) ═══
 function rhMonthOrders(){
+  var danEl = document.getElementById('rh-hbDan'), gachaEl = document.getElementById('rh-hbGacha');
+  var danVal = danEl ? danEl.value : '', gachaVal = gachaEl ? gachaEl.value : '';
+  if (danVal && gachaVal) {
+    var danD = new Date(danVal+'T00:00:00');
+    var gachaD = new Date(gachaVal+'T23:59:59');
+    return rhActiveOrders().filter(function(o){
+      var d = o.ts ? new Date(o.ts) : rhParseDate(o.sana||o.vaqt);
+      return d && d>=danD && d<=gachaD;
+    });
+  }
   var sel = document.getElementById('rh-hbOy');
   var val = sel ? sel.value : '';
   if(!val){ var now=new Date(); val = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0'); }
   var parts = val.split('-'); var y=+parts[0], m=+parts[1];
   return rhActiveOrders().filter(function(o){
-    var d = rhParseDate(o.sana||o.vaqt);
+    var d = o.ts ? new Date(o.ts) : rhParseDate(o.sana||o.vaqt);
     return d && d.getFullYear()===y && (d.getMonth()+1)===m;
   });
 }
@@ -3996,7 +4010,7 @@ function rhFillOyDropdown(){
   var sel = document.getElementById('rh-hbOy');
   if(!sel || sel.options.length) return;
   var months = {};
-  orders.forEach(function(o){ var d=rhParseDate(o.sana||o.vaqt); if(d) months[d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')] = true; });
+  orders.forEach(function(o){ var d = o.ts ? new Date(o.ts) : rhParseDate(o.sana||o.vaqt); if(d) months[d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')] = true; });
   var now = new Date();
   months[now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')] = true;
   var keys = Object.keys(months).sort().reverse();
@@ -4007,11 +4021,18 @@ function rhFillOyDropdown(){
 function rhDownloadReport(){
   if(typeof XLSX === 'undefined'){ toast('Excel kutubxonasi yuklanmadi — internetni tekshiring.'); return; }
   var monthOrders = rhMonthOrders().filter(function(o){ return o.status==='Tolandi' || o.status==='BekorTolandi'; });
-  var sel = document.getElementById('rh-hbOy');
-  var val = sel && sel.value ? sel.value : '';
-  var parts = val.split('-'); var y = parts[0]||new Date().getFullYear(); var mNum = +(parts[1]||(new Date().getMonth()+1));
-  var oyNom = ['','Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
-  var oyLabel = (oyNom[mNum]||'')+' '+y;
+  var danEl = document.getElementById('rh-hbDan'), gachaEl = document.getElementById('rh-hbGacha');
+  var danVal = danEl ? danEl.value : '', gachaVal = gachaEl ? gachaEl.value : '';
+  var oyLabel;
+  if (danVal && gachaVal) {
+    oyLabel = danVal + ' — ' + gachaVal;
+  } else {
+    var sel = document.getElementById('rh-hbOy');
+    var val = sel && sel.value ? sel.value : '';
+    var parts = val.split('-'); var y = parts[0]||new Date().getFullYear(); var mNum = +(parts[1]||(new Date().getMonth()+1));
+    var oyNom = ['','Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
+    oyLabel = (oyNom[mNum]||'')+' '+y;
+  }
 
   // ---- SHEET 1: Buyurtmalar ----
   var jamiUsta=0, jamiZap=0, jamiJami=0;
@@ -4062,7 +4083,7 @@ function rhDownloadReport(){
   var ws2 = XLSX.utils.aoa_to_sheet(sheet2);
   XLSX.utils.book_append_sheet(wb, ws1, oyLabel.substring(0,31));
   XLSX.utils.book_append_sheet(wb, ws2, 'Usta Haqqi');
-  XLSX.writeFile(wb, 'PANDA_'+oyLabel.replace(' ','_')+'_Hisobot.xlsx');
+  XLSX.writeFile(wb, 'PANDA_'+oyLabel.replace(/ /g,'_')+'_Hisobot.xlsx');
   toast('✅ Hisobot yuklab olindi!');
 }
 
