@@ -756,7 +756,14 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
     <div class="op-page op-on" id="op-page-zayavkalar">
       <div class="op-topbar">
         <div><div class="op-h1">Operator paneli</div><div class="op-sub">Panda Avtoservis — Ish jarayonini boshqarish</div></div>
-        <button style="border:none;border-radius:11px;padding:11px 18px;background:var(--yellow);color:var(--black);font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px;cursor:pointer;" onclick="opOpenNewForm()">➕ Yangi zayavka</button>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <select id="op-statDavr" onchange="renderOpStats()" style="padding:11px 14px;border:1.5px solid var(--line,#eee);border-radius:11px;font-family:Nunito,sans-serif;font-size:12.5px;font-weight:700;background:#fff;">
+            <option value="today">Bugun</option><option value="yesterday">Kecha</option>
+            <option value="week">Shu hafta</option><option value="month" selected>Shu oy</option>
+            <option value="lastmonth">O'tgan oy</option><option value="all">Hammasi</option>
+          </select>
+          <button style="border:none;border-radius:11px;padding:11px 18px;background:var(--yellow);color:var(--black);font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px;cursor:pointer;" onclick="opOpenNewForm()">➕ Yangi zayavka</button>
+        </div>
       </div>
       <div class="op-stats" id="op-statGrid"></div>
       <div class="op-panel">
@@ -3416,7 +3423,7 @@ function opGo(p, el){
 
 // ═══ STATS ═══
 function renderOpStats(){
-  var list = opActiveOrders();
+  var list = opActiveOrders().filter(function(o){ return rhInPeriod(o,'op-statDavr'); });
   var c = {Yangi:0,Diagnostika:0,Kelishildi:0,Jarayonda:0,Yakun:0,Tolandi:0};
   list.forEach(function(o){ if(c[o.status]!==undefined) c[o.status]++; });
   var todayStr = new Date().toLocaleDateString('uz-UZ');
