@@ -3461,16 +3461,29 @@ function renderOpOgohlantirish(){
     }
   }
   var cards = [
-    {ic:'🆕',v:c.Yangi,l:'Yangi qabul (ko\'rilmagan)'},
-    {ic:'🔍',v:c.Diagnostika,l:'Diagnostikada'},
-    {ic:'🤝',v:c.Kelishildi,l:'Kelishildi (boshlanmagan)'},
-    {ic:'🔧',v:c.Jarayonda,l:'Jarayonda'},
-    {ic:'⏳',v:c.Yakun,l:"To'lov kutilmoqda"}
+    {ic:'🆕',v:c.Yangi,l:'Yangi qabul (ko\'rilmagan)',st:'Yangi'},
+    {ic:'🔍',v:c.Diagnostika,l:'Diagnostikada',st:'Diagnostika'},
+    {ic:'🤝',v:c.Kelishildi,l:'Kelishildi (boshlanmagan)',st:'Kelishildi'},
+    {ic:'🔧',v:c.Jarayonda,l:'Jarayonda',st:'Jarayonda'},
+    {ic:'⏳',v:c.Yakun,l:"To'lov kutilmoqda",st:'Yakun'}
   ];
   var g = document.getElementById('op-ogoCards');
   if (g) g.innerHTML = cards.map(function(x){
-    return '<div class="op-stat"><div class="op-sic">'+x.ic+'</div><div class="op-sval">'+x.v+'</div><div class="op-slbl">'+x.l+'</div></div>';
+    return '<div class="op-stat" style="cursor:pointer;" onclick="opShowOgohDetail(\''+x.st+'\')" title="Ro\'yxatini ko\'rish">'+
+      '<div class="op-sic">'+x.ic+'</div><div class="op-sval">'+x.v+'</div><div class="op-slbl">'+x.l+'</div></div>';
   }).join('');
+}
+
+function opShowOgohDetail(status){
+  var davrSel = document.getElementById('op-statDavr'); if (davrSel) davrSel.value = 'all';
+  opGo('zayavkalar', document.querySelector('.op-nlink[data-p=zayavkalar]'));
+  var searchEl = document.getElementById('op-srch'); if (searchEl) searchEl.value = '';
+  var ustaSel = document.getElementById('op-usta-flt'); if (ustaSel) ustaSel.value = '';
+  renderOpTable(); // filtr ro'yxatlarini to'ldirib oladi
+  var fltSel = document.getElementById('op-flt');
+  if (fltSel) fltSel.value = status;
+  renderOpStats();
+  renderOpTable();
 }
 
 // ═══ STATS ═══
