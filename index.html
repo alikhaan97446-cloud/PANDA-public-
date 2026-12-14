@@ -4028,7 +4028,8 @@ function rhFillOyDropdown(){
 
 function rhDownloadReport(){
   if(typeof XLSX === 'undefined'){ toast('Excel kutubxonasi yuklanmadi — internetni tekshiring.'); return; }
-  var monthOrders = rhMonthOrders().filter(function(o){ return o.status==='Tolandi' || o.status==='BekorTolandi'; });
+  var allMonthOrders = rhMonthOrders();
+  var paidMonthOrders = allMonthOrders.filter(function(o){ return o.status==='Tolandi' || o.status==='BekorTolandi'; });
   var danEl = document.getElementById('rh-hbDan'), gachaEl = document.getElementById('rh-hbGacha');
   var danVal = danEl ? danEl.value : '', gachaVal = gachaEl ? gachaEl.value : '';
   var oyLabel;
@@ -4042,25 +4043,26 @@ function rhDownloadReport(){
     oyLabel = (oyNom[mNum]||'')+' '+y;
   }
 
-  // ---- SHEET 1: Buyurtmalar ----
+  // ---- SHEET 1: Buyurtmalar (shu oydagi BARCHA zayavkalar, statusi qanday bo'lsa ham) ----
   var jamiUsta=0, jamiZap=0, jamiJami=0;
-  var sheet1Rows = monthOrders.map(function(o,i){
-    jamiUsta += (o.xT||0); jamiZap += (o.zT||0); jamiJami += (o.jami||0);
+  var sheet1Rows = allMonthOrders.map(function(o,i){
+    var isPaid = (o.status==='Tolandi' || o.status==='BekorTolandi');
+    if (isPaid) { jamiUsta += (o.xT||0); jamiZap += (o.zT||0); jamiJami += (o.jami||0); }
     return [i+1, o.sana||o.vaqt||'', o.id, o.ismi||'', o.tel?('+'+o.tel):'', o.mashina||'', o.raqam||'', o.xT||0, o.zT||0, o.jami||0, (RH_LABELS[o.status]?RH_LABELS[o.status].l:o.status), o.tolov||''];
   });
   var sheet1 = [
     ['🐼 PANDA AVTOSERVIS — '+oyLabel.toUpperCase()+' HISOBOT'],
-    ["Jami zayavkalar: "+monthOrders.length+" ta | Usta haqqi: "+fmt(jamiUsta)+" so'm | Zapchastlar: "+fmt(jamiZap)+" so'm | JAMI: "+fmt(jamiJami)+" so'm"],
+    ["Jami zayavkalar: "+allMonthOrders.length+" ta (shundan to'langan: "+paidMonthOrders.length+" ta) | Usta haqqi: "+fmt(jamiUsta)+" so'm | Zapchastlar: "+fmt(jamiZap)+" so'm | JAMI: "+fmt(jamiJami)+" so'm"],
     [],
     ['№','Sana','Zayavka ID','Ismi','Telefon','Mashina','Raqam','Usta haqqi','Zapchastlar','Jami','Status','To\'lov']
   ].concat(sheet1Rows).concat([
-    ['','','','','','','','JAMI',fmt(jamiUsta),fmt(jamiZap),fmt(jamiJami),'','']
+    ['','','','','','','','JAMI (faqat to\'langanlar)',fmt(jamiUsta),fmt(jamiZap),fmt(jamiJami),'','']
   ]);
 
-  // ---- SHEET 2: Usta Haqqi (har ustaga alohida qator, har xizmat bo'yicha) ----
+  // ---- SHEET 2: Usta Haqqi (faqat to'langan zayavkalar bo'yicha, har ustaga alohida qator) ----
   var sheet2Rows = [];
   var n2 = 0;
-  monthOrders.forEach(function(o){
+  paidMonthOrders.forEach(function(o){
     var byUsta = {};
     (o.xizmatlar||[]).forEach(function(x){
       var usta = (x.usta||'').trim();
