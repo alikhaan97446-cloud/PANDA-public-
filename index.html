@@ -344,6 +344,9 @@ tr.adm-row:hover{background:#FFFDF5;cursor:pointer;}
 .op-sub{color:var(--muted);font-size:13px;font-weight:700;margin-top:4px;}
 .op-stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:22px;}
 .op-stat{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:15px 15px 14px;}
+.op-stat.op-clk{cursor:pointer;transition:border-color .15s,box-shadow .15s;}
+.op-stat.op-clk:hover{border-color:var(--yellow);}
+.op-stat.op-act{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,184,0,.35);}
 .op-stat .op-sic{width:36px;height:36px;border-radius:10px;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:9px;}
 .op-stat .op-sval{font-family:'Space Mono',monospace;font-size:22px;font-weight:700;}
 .op-stat .op-slbl{font-size:11px;color:var(--muted);font-weight:800;margin-top:2px;}
@@ -770,7 +773,7 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
       <div class="op-panel">
         <div class="op-toolbar">
           <input id="op-srch" oninput="renderOpTable()" placeholder="🔍 Qidirish (ism, tel, raqam, VIN, mashina, ID...)">
-          <select id="op-flt" onchange="renderOpTable()"><option value="">Barcha statuslar</option></select>
+          <select id="op-flt" onchange="renderOpTable();renderOpStats();"><option value="">Barcha statuslar</option></select>
           <select id="op-usta-flt" onchange="renderOpTable()"><option value="">Barcha ustalar</option></select>
         </div>
         <table>
@@ -3639,17 +3642,30 @@ function renderOpStats(){
   list.forEach(function(o){ if(c[o.status]!==undefined) c[o.status]++; });
   var todayStr = new Date().toLocaleDateString('uz-UZ');
   var cards=[
-    {ic:'🚗',v:list.length,l:'Jami zayavkalar'},
-    {ic:'🔍',v:c.Diagnostika,l:'Diagnostika'},
-    {ic:'🤝',v:c.Kelishildi,l:'Kelishildi'},
-    {ic:'🔧',v:c.Jarayonda,l:'Jarayonda'},
-    {ic:'💳',v:c.Yakun,l:"To'lov kutilmoqda"},
-    {ic:'💰',v:c.Tolandi,l:"To'langan"}
+    {ic:'🚗',v:list.length,l:'Jami zayavkalar',st:''},
+    {ic:'🔍',v:c.Diagnostika,l:'Diagnostika',st:'Diagnostika'},
+    {ic:'🤝',v:c.Kelishildi,l:'Kelishildi',st:'Kelishildi'},
+    {ic:'🔧',v:c.Jarayonda,l:'Jarayonda',st:'Jarayonda'},
+    {ic:'💳',v:c.Yakun,l:"To'lov kutilmoqda",st:'Yakun'},
+    {ic:'💰',v:c.Tolandi,l:"To'langan",st:'Tolandi'}
   ];
+  var curF = document.getElementById('op-flt') ? document.getElementById('op-flt').value : '';
   var g = document.getElementById('op-statGrid');
   if (g) g.innerHTML = cards.map(function(x){
-    return '<div class="op-stat"><div class="op-sic">'+x.ic+'</div><div class="op-sval">'+x.v+'</div><div class="op-slbl">'+x.l+'</div></div>';
+    return '<div class="op-stat op-clk'+(curF===x.st?' op-act':'')+'" onclick="opStatClick(\''+x.st+'\')" title="Bosing — shu zayavkalar jadvalda chiqadi"><div class="op-sic">'+x.ic+'</div><div class="op-sval">'+x.v+'</div><div class="op-slbl">'+x.l+'</div></div>';
   }).join('');
+}
+// Statistik kartani bosganda jadval shu holat bo'yicha filtrlanadi (tanlangan davr saqlanadi)
+function opStatClick(status){
+  var searchEl = document.getElementById('op-srch'); if (searchEl) searchEl.value = '';
+  var ustaSel = document.getElementById('op-usta-flt'); if (ustaSel) ustaSel.value = '';
+  renderOpTable(); // filtr ro'yxatini to'ldirib oladi
+  var fltSel = document.getElementById('op-flt');
+  if (fltSel) fltSel.value = status;
+  renderOpTable();
+  renderOpStats();
+  var t = document.getElementById('op-tbody') || document.querySelector('#op-page-zayavkalar table');
+  if (t && t.scrollIntoView) t.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 // ═══ TABLE ═══
