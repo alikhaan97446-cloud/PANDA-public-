@@ -2301,6 +2301,11 @@ window.onload = function() {
     if (e.key >= '0' && e.key <= '9') lockPress(e.key);
     else if (e.key === 'Backspace') lockDel();
   });
+  var savedRole = null;
+  try { savedRole = localStorage.getItem('panda_session'); } catch(e) {}
+  if (savedRole && ['admin','operator','rahbar'].indexOf(savedRole) > -1) {
+    unlock(savedRole);
+  }
 };
 
 // ═══ LOCK SCREEN ═══
@@ -2362,6 +2367,7 @@ function unlock(role) {
   lockInput = '';
   updateLockDots();
   document.getElementById('lock').classList.remove('on');
+  try { localStorage.setItem('panda_session', role); } catch(e) {}
 
   var oldHdr = document.querySelector('.hdr');
   var oldNav = document.querySelector('.nav');
@@ -2430,6 +2436,7 @@ function unlock(role) {
 }
 
 function logout() {
+  try { localStorage.removeItem('panda_session'); } catch(e) {}
   currentRole = 'admin';
   lockRole = 'admin';
   lockInput = '';
