@@ -2402,12 +2402,16 @@ function unlock(role) {
   var oldHdr = document.querySelector('.hdr');
   var oldNav = document.querySelector('.nav');
   var adminApp = document.getElementById('admin-app');
+  var operatorApp = document.getElementById('operator-app');
+  var rahbarApp = document.getElementById('rahbar-app');
 
   if (role === 'admin') {
-    // Yangi Admin interfeysi ko'rsatiladi, eski mobil UI yashiriladi
+    // Yangi Admin interfeysi ko'rsatiladi, eski mobil UI va Operator/Rahbar yashiriladi
     if (oldHdr) oldHdr.style.display = 'none';
     if (oldNav) oldNav.style.display = 'none';
     document.querySelectorAll('.pg').forEach(function(p){ p.style.display = 'none'; });
+    if (operatorApp) operatorApp.style.display = 'none';
+    if (rahbarApp) rahbarApp.style.display = 'none';
     if (adminApp) adminApp.style.display = 'block';
     var admLogoImg = document.querySelector('.adm-logo-img');
     if (admLogoImg) admLogoImg.src = LOGO_SRC;
@@ -2418,14 +2422,13 @@ function unlock(role) {
     return;
   }
 
-  var operatorApp = document.getElementById('operator-app');
-
   if (role === 'operator') {
-    // Yangi Operator interfeysi ko'rsatiladi, eski mobil UI va Admin yashiriladi
+    // Yangi Operator interfeysi ko'rsatiladi, eski mobil UI va Admin/Rahbar yashiriladi
     if (oldHdr) oldHdr.style.display = 'none';
     if (oldNav) oldNav.style.display = 'none';
     document.querySelectorAll('.pg').forEach(function(p){ p.style.display = 'none'; });
     if (adminApp) adminApp.style.display = 'none';
+    if (rahbarApp) rahbarApp.style.display = 'none';
     if (operatorApp) operatorApp.style.display = 'block';
     document.querySelectorAll('.op-logo-img').forEach(function(img){ img.src = LOGO_SRC; });
     currentOperatorName = 'Operator';
@@ -2439,8 +2442,6 @@ function unlock(role) {
     setTimeout(function() { loadFromSupabase(); loadRefLists(); renderOpStats(); renderOpTable(); }, 500);
     return;
   }
-
-  var rahbarApp = document.getElementById('rahbar-app');
 
   if (role === 'rahbar') {
     // Yangi Rahbar interfeysi ko'rsatiladi, eski mobil UI va Admin/Operator yashiriladi
