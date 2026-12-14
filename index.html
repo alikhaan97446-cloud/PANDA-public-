@@ -223,6 +223,9 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--black);
 /* STAT CARDS */
 .adm-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px;}
 .adm-stat{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 16px 15px;}
+.adm-stat.adm-clk{cursor:pointer;transition:border-color .15s,box-shadow .15s;}
+.adm-stat.adm-clk:hover{border-color:var(--yellow,#FFB800);}
+.adm-stat.adm-act{border-color:var(--yellow,#FFB800);box-shadow:0 0 0 2px rgba(255,184,0,.35);}
 .adm-stat .adm-sic{width:38px;height:38px;border-radius:10px;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px;}
 .adm-stat .adm-sval{font-family:'Space Mono',monospace;font-size:24px;font-weight:700;}
 .adm-stat .adm-slbl{font-size:11.5px;color:var(--muted);font-weight:800;margin-top:2px;}
@@ -448,6 +451,8 @@ tr.adm-row:hover{background:#FFFDF5;cursor:pointer;}
 
 .rh-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;margin-bottom:14px;}
 .rh-kpi{background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:14px 14px 13px;}
+.rh-kpi.rh-clk{cursor:pointer;transition:border-color .15s,box-shadow .15s;}
+.rh-kpi.rh-clk:hover{border-color:var(--yellow,#FFB800);box-shadow:0 0 0 2px rgba(255,184,0,.3);}
 .rh-kpi .rh-kic{width:34px;height:34px;border-radius:9px;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:15px;margin-bottom:8px;}
 .rh-kpi .rh-kval{font-family:'Space Mono',monospace;font-size:21px;font-weight:700;}
 .rh-kpi .rh-klbl{font-size:10.5px;color:var(--muted);font-weight:800;margin-top:2px;}
@@ -603,7 +608,7 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
     <div class="adm-panel">
       <div class="adm-toolbar">
         <input id="admSearch" oninput="renderAdminTable()" placeholder="🔍 Qidirish (ism, tel, raqam, VIN...)">
-        <select id="admStatusFilter" onchange="renderAdminTable()">
+        <select id="admStatusFilter" onchange="renderAdminTable();renderAdminStats();">
           <option value="">Barcha statuslar</option>
           <option value="Yangi">Yangi qabul</option>
           <option value="Diagnostika">Diagnostika</option>
@@ -800,6 +805,7 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
       <div id="op-ogoBanner"></div>
       <div class="op-stats" id="op-ogoCards"></div>
       <div id="op-ogoUzoq" style="margin-top:18px;"></div>
+      <div id="op-ogoQarz" style="margin-top:18px;"></div>
     </div>
 
     <div class="op-page" id="op-page-profil">
@@ -950,6 +956,10 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
             <option value="Yakun">To'lov kutilmoqda</option><option value="Tolandi">To'landi</option>
             <option value="Bekor">Xizmat ko'rsatilmadi</option>
           </select>
+          <select id="rh-zv-davr" onchange="renderRhZayavkalarTable()" style="padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;font-family:Nunito,sans-serif;font-size:12.5px;background:var(--cream);">
+            <option value="all" selected>Hammasi</option><option value="today">Bugun</option><option value="yesterday">Kecha</option>
+            <option value="week">Shu hafta</option><option value="month">Shu oy</option><option value="lastmonth">O'tgan oy</option>
+          </select>
           <select id="rh-zv-usta" onchange="renderRhZayavkalarTable()" style="padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;font-family:Nunito,sans-serif;font-size:12.5px;background:var(--cream);">
             <option value="">Barcha ustalar</option>
           </select>
@@ -1005,7 +1015,7 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
     <!-- USTALAR -->
     <div class="rh-page" id="rh-page-ustalar">
       <div class="rh-topbar">
-        <div><div class="rh-h1">Ustalar hisoboti</div><div class="rh-sub">30% — har bir ustaga biriktirilgan xizmatlar bo'yicha</div></div>
+        <div><div class="rh-h1">Ustalar hisoboti</div><div class="rh-sub">30% — har bir ustaga biriktirilgan xizmatlar bo'yicha (aktivatsiya va zapchast hisoblanmaydi)</div></div>
         <div class="rh-filters">
           <select id="rh-ustaDavr" onchange="renderRhUstalarFull()">
             <option value="today">Bugun</option><option value="yesterday">Kecha</option>
@@ -1757,6 +1767,13 @@ function recalcO(o) {
   o.aT = aT;
   o.jami = xT + zT + aT + (o.hasDiag ? (o.diagP||diagP) : 0);
   o.xStr = (o.xizmatlar||[]).map(function(x){return x.name;}).join(', ');
+  // "To'landi" bo'lgandan keyin summa oshsa — zayavka "To'lov kutilmoqda" holatiga qaytadi, qolgan qarz ko'rinadi
+  if (o.status === 'Tolandi' && orderDebt(o) > 0) {
+    o.status = 'Yakun';
+    if (!o.hist) o.hist = [];
+    o.hist.push({s:'Yakun', t:new Date().toLocaleString('uz-UZ'), rol:currentRole});
+    toast('⚠️ Summa oshdi — qolgan qarz: '+fmt(orderDebt(o))+' so‘m. To‘lov kutilmoqda holatiga qaytarildi.', 4000);
+  }
 }
 function updateDiagShow() {
   var el = document.getElementById('diag-price-show');
@@ -1805,6 +1822,18 @@ function paymentEvents(o) {
 }
 function paymentSum(o) {
   return paymentEvents(o).reduce(function(sum,p){ return sum + p.amount; }, 0);
+}
+// Tizimda aniq yozilgan to'lovlar yig'indisi (eski, summasiz yozuvlar hisobga olinmaydi)
+function paymentRecordedSum(o) {
+  return (o.hist||[]).filter(function(h){ return h && h.payment && Number(h.amount) > 0; })
+    .reduce(function(sum,h){ return sum + Number(h.amount); }, 0);
+}
+// Qarz = jami summa - aniq yozilgan to'lovlar (faqat to'lov yozilgan zayavkalar uchun)
+function orderDebt(o) {
+  var rec = paymentRecordedSum(o);
+  if (!rec) return 0;
+  var d = Number(o.jami||0) - rec;
+  return d > 0.5 ? d : 0;
 }
 function paymentInPeriod(o, mode, now) {
   return paymentEvents(o).filter(function(p){
@@ -2969,6 +2998,7 @@ function openDet(id) {
         '<span style="color:rgba(255,255,255,.8);font-size:12px;font-weight:800;text-transform:uppercase;">Jami tolov</span>' +
         '<span id="det-total" style="color:#fff;font-family:monospace;font-size:18px;font-weight:700;">'+fmt(o.jami)+' som</span>' +
       '</div>' +
+      (orderDebt(o) > 0 ? '<div style="display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.35);font-size:12px;color:#fff;"><span>✅ To\'langan: <b>'+fmt(paymentRecordedSum(o))+'</b></span><span style="background:#B71C1C;padding:2px 10px;border-radius:12px;font-weight:800;">Qolgan qarz: '+fmt(orderDebt(o))+' som</span></div>' : '') +
     '</div>';
 
     var topshirishRow = (function(){
@@ -3305,15 +3335,26 @@ function renderAdminStats(){
   var c = {Jarayonda:0, Yakun:0, Tolandi:0};
   list.forEach(function(o){ if(c[o.status]!==undefined) c[o.status]++; });
   var cards = [
-    {ic:'🚗',v:todayCount,l:'Bugun kelgan'},
-    {ic:'🔧',v:c.Jarayonda,l:'Jarayonda'},
-    {ic:'✅',v:c.Yakun,l:"Yakunlangan / To'lov kutilmoqda"},
-    {ic:'💰',v:c.Tolandi,l:"To'langan"}
+    {ic:'🚗',v:todayCount,l:'Bugun kelgan',st:'__today'},
+    {ic:'🔧',v:c.Jarayonda,l:'Jarayonda',st:'Jarayonda'},
+    {ic:'✅',v:c.Yakun,l:"Yakunlangan / To'lov kutilmoqda",st:'Yakun'},
+    {ic:'💰',v:c.Tolandi,l:"To'langan",st:'Tolandi'}
   ];
+  var curF = document.getElementById('admStatusFilter') ? document.getElementById('admStatusFilter').value : '';
   var el = document.getElementById('statGrid');
   if (el) el.innerHTML = cards.map(function(x){
-    return '<div class="adm-stat"><div class="adm-sic">'+x.ic+'</div><div class="adm-sval">'+x.v+'</div><div class="adm-slbl">'+x.l+'</div></div>';
+    var act = (x.st!=='__today' && curF===x.st) ? ' adm-act' : '';
+    return '<div class="adm-stat adm-clk'+act+'" onclick="admStatClick(\''+x.st+'\')" title="Bosing — shu zayavkalar jadvalda chiqadi"><div class="adm-sic">'+x.ic+'</div><div class="adm-sval">'+x.v+'</div><div class="adm-slbl">'+x.l+'</div></div>';
   }).join('');
+}
+// Karta bosilganda jadval shu holat bo'yicha filtrlanadi ("Bugun kelgan" — filtrni tozalaydi va qidiruvni bugungi sanaga qo'ymaydi)
+function admStatClick(status){
+  var sEl = document.getElementById('admSearch'); if (sEl) sEl.value = '';
+  var f = document.getElementById('admStatusFilter');
+  if (f) f.value = (status==='__today') ? '' : status;
+  renderAdminTable(); renderAdminStats();
+  var t = document.querySelector('#admin-app table');
+  if (t && t.scrollIntoView) t.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 function renderAdminTable(){
@@ -3389,7 +3430,10 @@ function openAdminDetail(i){
       '<div class="adm-d-row"><span>Status</span><span class="adm-badge '+st.c+'">'+st.l+'</span></div>'+
     '</div>'+
     xList + zList +
-    '<div class="adm-d-sec"><div class="adm-d-row"><span>Jami summa</span><b>'+fmt(o.jami)+"</b></div></div>"+
+    '<div class="adm-d-sec"><div class="adm-d-row"><span>Jami summa</span><b>'+fmt(o.jami)+"</b></div>"+
+      (paymentRecordedSum(o) ? '<div class="adm-d-row"><span>To\'langan</span><b>'+fmt(paymentRecordedSum(o))+"</b></div>" : '')+
+      (orderDebt(o) > 0 ? '<div class="adm-d-row"><span style="color:#B71C1C;font-weight:800;">Qolgan qarz</span><b style="color:#B71C1C;">'+fmt(orderDebt(o))+"</b></div>" : '')+
+    "</div>"+
     '<div class="adm-notice">ℹ️ Admin bu zayavkani o\'zgartira olmaydi. Xizmat, zapchast, narx, status va to\'lov faqat Operator/Rahbar tomonidan boshqariladi.</div>';
   document.getElementById('ov').classList.add('adm-on');
   document.getElementById('detail').classList.add('adm-on');
@@ -3599,6 +3643,26 @@ function renderOpOgohlantirish(){
         }).join('')+'</tbody></table></div>';
     } else {
       uzoqEl.innerHTML = '<div style="background:#E8F5E9;border:1.5px solid #A5D6A7;border-radius:14px;padding:16px 18px;font-weight:800;color:#2E7D32;">✅ 10 kundan ortiq turgan mashina yo\'q.</div>';
+    }
+  }
+  // Qarzi bor zayavkalar (jami summa to'langanidan ko'p)
+  var qarzEl = document.getElementById('op-ogoQarz');
+  if (qarzEl) {
+    var qarzli = list.filter(function(o){ return o.status!=='Bekor' && o.status!=='BekorTolandi' && orderDebt(o) > 0; });
+    if (qarzli.length) {
+      var qSum = qarzli.reduce(function(s,o){ return s + orderDebt(o); }, 0);
+      qarzEl.innerHTML = '<div style="background:#FFEBEE;border:1.5px solid #EF9A9A;border-radius:14px;padding:16px 18px;margin-bottom:10px;font-weight:800;color:#B71C1C;">💸 '+qarzli.length+" ta zayavkada to'lov to'liq emas — jami qarz: "+fmt(qSum)+" so'm</div>"+
+        '<div class="op-panel"><table style="width:100%;border-collapse:collapse;font-size:12.5px;"><thead><tr style="background:var(--cream,#FFF8E1);text-align:left;"><th style="padding:10px;">ID</th><th style="padding:10px;">Mijoz</th><th style="padding:10px;text-align:right;">Jami</th><th style="padding:10px;text-align:right;">To\'langan</th><th style="padding:10px;text-align:right;">Qarz</th><th style="padding:10px;"></th></tr></thead><tbody>'+
+        qarzli.map(function(o){
+          return '<tr style="border-top:1px solid #eee;"><td style="padding:10px;font-family:Space Mono,monospace;color:var(--yellow-deep);">'+o.id+'</td>'+
+            '<td style="padding:10px;"><b>'+(o.ismi||'—')+'</b></td>'+
+            '<td style="padding:10px;text-align:right;">'+fmt(o.jami||0)+'</td>'+
+            '<td style="padding:10px;text-align:right;">'+fmt(paymentRecordedSum(o))+'</td>'+
+            '<td style="padding:10px;text-align:right;font-weight:800;color:#B71C1C;">'+fmt(orderDebt(o))+'</td>'+
+            '<td style="padding:10px;"><button class="op-viewbtn" onclick="openDet(\''+o.id+'\')">👁</button></td></tr>';
+        }).join('')+'</tbody></table></div>';
+    } else {
+      qarzEl.innerHTML = '<div style="background:#E8F5E9;border:1.5px solid #A5D6A7;border-radius:14px;padding:16px 18px;font-weight:800;color:#2E7D32;">✅ Qarzi bor zayavka yo\'q.</div>';
     }
   }
   var bannerEl = document.getElementById('op-ogoBanner');
@@ -3909,7 +3973,8 @@ function renderRhZayavkalarTable(){
     var m = !q || (o.ismi||'').toLowerCase().indexOf(q)>-1 || (o.tel||'').indexOf(q)>-1 || (o.raqam||'').toLowerCase().indexOf(q)>-1 || (o.vin||'').toLowerCase().indexOf(q)>-1 || String(o.id).toLowerCase().indexOf(q)>-1;
     var ms = !stF || o.status===stF || (stF==='Bekor' && o.status==='BekorTolandi');
     var mu = !ustaF || (o.xizmatlar||[]).some(function(x){return x.usta===ustaF;});
-    return m && ms && mu;
+    var mp = q ? true : rhInPeriod(o,'rh-zv-davr');
+    return m && ms && mu && mp;
   }).sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
   var rows = list.map(function(o){
     var ustalar = (o.xizmatlar||[]).map(function(x){return x.usta;}).filter(function(v,i,a){return v && a.indexOf(v)===i;});
@@ -3936,24 +4001,42 @@ function renderRhKPI(){
   var c = {Yangi:0,Diagnostika:0,Kelishildi:0,Jarayonda:0,Yakun:0,Tolandi:0};
   act.forEach(function(o){ if(c[o.status]!==undefined) c[o.status]++; });
   var cards = [
-    {ic:'🚗',v:act.length,l:'Jami zayavka'},
-    {ic:'🔍',v:c.Diagnostika,l:'Diagnostikada'},
-    {ic:'🔧',v:c.Jarayonda,l:'Jarayonda'},
-    {ic:'⏳',v:c.Yakun,l:"To'lov kutilmoqda"},
-    {ic:'💰',v:c.Tolandi,l:"To'langan"}
+    {ic:'🚗',v:act.length,l:'Jami zayavka',st:''},
+    {ic:'🔍',v:c.Diagnostika,l:'Diagnostikada',st:'Diagnostika'},
+    {ic:'🔧',v:c.Jarayonda,l:'Jarayonda',st:'Jarayonda'},
+    {ic:'⏳',v:c.Yakun,l:"To'lov kutilmoqda",st:'Yakun'},
+    {ic:'💰',v:c.Tolandi,l:"To'langan",st:'Tolandi'}
   ];
   document.getElementById('rh-kpiGrid').innerHTML = cards.map(function(x){
-    return '<div class="rh-kpi"><div class="rh-kic">'+x.ic+'</div><div class="rh-kval">'+x.v+'</div><div class="rh-klbl">'+x.l+'</div></div>';
+    return '<div class="rh-kpi rh-clk" onclick="rhKpiClick(\''+x.st+'\')" title="Bosing — shu zayavkalar ro\'yxati ochiladi"><div class="rh-kic">'+x.ic+'</div><div class="rh-kval">'+x.v+'</div><div class="rh-klbl">'+x.l+'</div></div>';
   }).join('');
+}
+// KPI kartani bosganda "Zayavkalar" sahifasi shu holat va shu davr bilan ochiladi
+function rhKpiClick(status){
+  var dash = document.getElementById('rh-filDavr');
+  var zd = document.getElementById('rh-zv-davr'); if (zd) zd.value = (dash && dash.value) ? dash.value : 'all';
+  var zs = document.getElementById('rh-zv-search'); if (zs) zs.value = '';
+  var zu = document.getElementById('rh-zv-usta'); if (zu) zu.value = '';
+  rhGo('zayavkalar', document.querySelector('.rh-nlink[data-p=zayavkalar]'));
+  var st = document.getElementById('rh-zv-status'); if (st) st.value = status;
+  renderRhZayavkalarTable();
 }
 
 // Har bir xizmatga biriktirilgan ustaning 30% ulushini hisoblash (haqiqiy per-service model)
 var RH_NOMALUM_USTA = "Aniqlanishi kerak"; // hali kim ekanligi aniqlanmagan xizmatlar uchun belgi
 
+// Aktivatsiya — Xitoyga to'lanadigan xarajat, usta haqi emas: 30% hisobiga kirmaydi.
+// (Aktivatsiya alohida "aktivatsiyalar" ro'yxatida saqlanadi; ba'zan xizmat sifatida yozilgan bo'lsa ham shu qoida amal qiladi.)
+function rhIsAktivatsiya(x){
+  var n = String((x && x.name) || '').trim().toLowerCase();
+  return n === 'aktivatsiya' || n === 'aktivatsiyasi' || n === 'активация';
+}
+
 function rhUstaShares(ordersList, includeNomalum){
   var byUsta = {}; // {ism: {asosiy:n, yordamchi:n, xSum:0, share:0}}
   ordersList.forEach(function(o){
     (o.xizmatlar||[]).forEach(function(x){
+      if(rhIsAktivatsiya(x)) return;
       var usta = (x.usta||'').trim();
       if(!usta) return;
       if(usta === RH_NOMALUM_USTA && !includeNomalum) return;
@@ -4173,7 +4256,10 @@ function openRhDetail(id){
     '<div class="rh-d-sec"><div class="rh-d-lbl">Hisob-kitob</div>'+
       '<div class="rh-d-row"><span>Xizmatlar jami</span><b>'+fmt(o.xT||0)+"</b></div>"+
       '<div class="rh-d-row"><span>Zapchastlar jami</span><b>'+fmt(o.zT||0)+"</b></div>"+
+      ((o.aktivatsiyalar||[]).length ? '<div class="rh-d-row"><span>Aktivatsiya jami</span><b>'+fmt((o.aktivatsiyalar||[]).reduce(function(s,a){return s+(a.price||0);},0))+"</b></div>" : '')+
       '<div class="rh-d-row"><span>Jami summa</span><b>'+fmt(o.jami||0)+"</b></div>"+
+      (paymentRecordedSum(o) ? '<div class="rh-d-row"><span>To\'langan</span><b>'+fmt(paymentRecordedSum(o))+"</b></div>" : '')+
+      (orderDebt(o) > 0 ? '<div class="rh-d-row"><span style="color:#B71C1C;font-weight:800;">Qolgan qarz</span><b style="color:#B71C1C;">'+fmt(orderDebt(o))+"</b></div>" : '')+
       (o.tolov?('<div class="rh-d-row"><span>To\'lov</span><b>'+o.tolov+'</b></div>'):'')+
     '</div>';
   document.getElementById('rh-d-actions').innerHTML = isTrashed ?
@@ -4347,6 +4433,7 @@ function rhDownloadReport(){
   paidMonthOrders.forEach(function(o){
     var byUsta = {};
     (o.xizmatlar||[]).forEach(function(x){
+      if(rhIsAktivatsiya(x)) return; // aktivatsiya usta haqiga kirmaydi
       var usta = (x.usta||'').trim();
       if(!usta || usta===RH_NOMALUM_USTA) return; // "Aniqlanishi kerak" belgisi haqiqiy tolov hisobotiga kirmaydi
       if(!byUsta[usta]) byUsta[usta] = {names:[], xSum:0};
@@ -4363,7 +4450,7 @@ function rhDownloadReport(){
   var totalShare2 = sheet2Rows.reduce(function(s,r){return s+r[10];},0);
   var sheet2 = [
     ['🐼 PANDA AVTOSERVIS — '+oyLabel.toUpperCase()+' — USTA HAQQI HISOBOT'],
-    ["Usta ulushi: Ko'rsatilgan xizmat narxining 30% | Zapchast narxi hisoblanmaydi"],
+    ["Usta ulushi: Ko'rsatilgan xizmat narxining 30% | Zapchast va aktivatsiya narxi hisoblanmaydi"],
     [],
     ['№','Sana','Zayavka ID','Mijoz','Mashina','Bajarilgan ishlar','Xizmat (so\'m)','Zapchast (so\'m)','Jami (so\'m)','Usta','Ulush 30% (so\'m)']
   ].concat(sheet2Rows).concat([
