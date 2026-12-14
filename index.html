@@ -570,14 +570,14 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
     <nav class="adm-nav">
       <div class="adm-nlink adm-on" id="nav-zayavkalar" onclick="showAdminList()"><span class="adm-ic">📝</span> Zayavkalar</div>
       <div class="adm-nlink" onclick="openAdminForm()"><span class="adm-ic">➕</span> Yangi zayavka</div>
-      <div class="adm-nlink"><span class="adm-ic">👤</span> Profil</div>
+      <div class="adm-nlink" onclick="openAdminProfil()"><span class="adm-ic">👤</span> Profil</div>
     </nav>
     <div class="adm-sidebar-foot">
       <div class="adm-profile">
         <div class="adm-avatar">A</div>
         <div><div class="adm-pname">Admin</div><div class="adm-prole">Qabul bo'limi</div></div>
       </div>
-      <div class="adm-logout"><span class="adm-ic">🚪</span> Chiqish</div>
+      <div class="adm-logout" onclick="logout()"><span class="adm-ic">🚪</span> Chiqish</div>
     </div>
   </aside>
 
@@ -592,7 +592,7 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
         <div class="adm-h1">Zayavkalar</div>
         <div class="adm-sub">Barcha zayavkalar ro'yxati</div>
       </div>
-      <div class="adm-dt-pill">📅 11.08.2026 &nbsp; 🕐 09:17</div>
+      <div class="adm-dt-pill" id="adm-dt-pill">📅 — &nbsp; 🕐 —</div>
     </div>
 
     <div class="adm-stats" id="statGrid"></div>
@@ -636,6 +636,21 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
   <div class="adm-d-actions">
     <button onclick="closeAdminDetail()">Yopish</button>
     <button class="adm-primary" onclick="admOpenNakladnoy()">🧾 Nakladnoy</button>
+  </div>
+</div>
+
+<div class="adm-modal-ov" id="profilOv">
+  <div class="adm-modal-box" style="max-width:420px;">
+    <div class="adm-m-hd"><h3>👤 Profil</h3><button class="adm-d-cls" onclick="closeAdminProfil()">×</button></div>
+    <div class="adm-m-body" style="padding:20px 24px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+        <div class="adm-avatar" style="width:48px;height:48px;font-size:20px;">A</div>
+        <div><div style="font-weight:900;font-size:16px;">Admin</div><div style="color:var(--muted);font-size:13px;">Qabul bo'limi</div></div>
+      </div>
+      <div class="d-row"><span>Ism</span><b>Admin</b></div>
+      <div class="d-row"><span>Rol</span><b>Qabul bo'limi</b></div>
+      <button class="adm-logout" style="margin-top:18px;width:100%;justify-content:center;border:1.5px solid var(--line);border-radius:12px;" onclick="closeAdminProfil();logout();"><span class="adm-ic">🚪</span> Chiqish</button>
+    </div>
   </div>
 </div>
 
@@ -752,7 +767,7 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
         </div>
         <table>
           <thead><tr>
-            <th>ID</th><th>Kelgan vaqt</th><th>Mijoz / Manba</th><th>Avtomobil</th><th>Raqam/VIN</th><th>Muammo</th><th>Usta</th><th>Status</th><th>Jami</th><th></th>
+            <th>ID</th><th>Kelgan vaqt</th><th>Mijoz / Manba</th><th>Avtomobil</th><th>Raqam/VIN</th><th>Usta</th><th>Status</th><th>Jami</th><th></th>
           </tr></thead>
           <tbody id="op-tbody"></tbody>
         </table>
@@ -2354,6 +2369,7 @@ function unlock(role) {
     if (adminApp) adminApp.style.display = 'block';
     var admLogoImg = document.querySelector('.adm-logo-img');
     if (admLogoImg) admLogoImg.src = LOGO_SRC;
+    updateAdmClock();
     renderAdminStats();
     renderAdminTable();
     setTimeout(function() { loadFromSupabase(); loadRefLists(); renderAdminStats(); renderAdminTable(); }, 500);
@@ -3209,6 +3225,26 @@ function pickAdminHolat(el){
 function showAdminList(){
   document.getElementById('nav-zayavkalar').classList.add('adm-on');
 }
+function openAdminProfil(){
+  var el = document.getElementById('profilOv');
+  if (el) el.classList.add('adm-on');
+}
+function closeAdminProfil(){
+  var el = document.getElementById('profilOv');
+  if (el) el.classList.remove('adm-on');
+}
+function updateAdmClock(){
+  var el = document.getElementById('adm-dt-pill');
+  if (!el) return;
+  var d = new Date();
+  var dd = String(d.getDate()).padStart(2,'0');
+  var mm = String(d.getMonth()+1).padStart(2,'0');
+  var yyyy = d.getFullYear();
+  var hh = String(d.getHours()).padStart(2,'0');
+  var mi = String(d.getMinutes()).padStart(2,'0');
+  el.innerHTML = '📅 ' + dd + '.' + mm + '.' + yyyy + ' &nbsp; 🕐 ' + hh + ':' + mi;
+}
+setInterval(updateAdmClock, 30000);
 
 function submitAdminForm(){
   var ismi = document.getElementById('fm-ismi').value.trim();
@@ -3365,19 +3401,21 @@ function renderOpTable(){
       '<td class="op-idc">'+o.id+'</td><td>'+(o.sana||'')+'</td>'+
       '<td><b>'+(o.ismi||o.salon||"Noma'lum")+'</b><br><span style="color:var(--muted);font-size:10.5px;">'+opManbaLabel(o.manba)+'</span></td>'+
       '<td>'+(o.mashina||'')+'</td><td>'+(o.raqam||(o.vin?('VIN: '+o.vin):'—'))+'</td>'+
-      '<td style="max-width:160px;white-space:normal;">'+(o.muammo||'')+'</td>'+
       '<td>'+ustaTags+'</td>'+
       '<td><span class="op-badge '+st.c+'">'+st.l+'</span></td>'+
       '<td style="font-family:\'Space Mono\',monospace;font-weight:700;">'+fmt(o.jami||0)+'</td>'+
       '<td><button class="op-viewbtn" onclick="event.stopPropagation();openDet(\''+o.id+'\')">👁</button></td>'+
     '</tr>';
-  }).join('') || '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:30px;">Zayavka topilmadi</td></tr>';
+  }).join('') || '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:30px;">Zayavka topilmadi</td></tr>';
 }
 
 function renderOpToday(){
   var list = opActiveOrders();
-  var todayStr = new Date().toLocaleDateString('uz-UZ');
-  var todays = list.filter(function(o){ return (o.sana||'').indexOf(todayStr)===0; });
+  var now = new Date();
+  var todays = list.filter(function(o){
+    var d = new Date(o.ts || 0);
+    return d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth() && d.getDate()===now.getDate();
+  });
   document.getElementById('op-tbodyToday').innerHTML = todays.map(function(o){
     var st = OP_LABELS[o.status]||{l:o.status,c:''};
     return '<tr><td class="op-idc">'+o.id+'</td><td>'+(o.sana||'')+'</td><td>'+(o.ismi||'')+'</td><td>'+(o.mashina||'')+'</td><td><span class="op-badge '+st.c+'">'+st.l+'</span></td><td><button class="op-viewbtn" onclick="openDet(\''+o.id+'\')">👁</button></td></tr>';
@@ -3489,7 +3527,7 @@ function rhParseDate(s){
 function rhInPeriod(o){
   var period = (document.getElementById('rh-filDavr')||{}).value || 'all';
   if(period==='all') return true;
-  var d = rhParseDate(o.sana||o.vaqt);
+  var d = o.ts ? new Date(o.ts) : rhParseDate(o.sana||o.vaqt);
   if(!d) return true;
   var now = new Date();
   var today0 = new Date(now.getFullYear(),now.getMonth(),now.getDate());
@@ -3530,9 +3568,11 @@ function renderRhSozlamalar(){
   var uEl = document.getElementById('rh-sozUstalar');
   var oEl = document.getElementById('rh-sozOperatorlar');
   if(!fEl) return;
+  var ustaFaol = RH_USTALAR.filter(function(x){return x.faol;});
+  var opFaol = RH_OPERATORLAR.filter(function(x){return x.faol;});
   fEl.innerHTML = RH_FILIALLAR.length ? RH_FILIALLAR.map(function(x){return rhSozRow('filiallar','nomi',x);}).join('') : '<p style="color:var(--muted);font-size:12px;">Hali filial yoq</p>';
-  uEl.innerHTML = RH_USTALAR.length ? RH_USTALAR.map(function(x){return rhSozRow('ustalar','ism',x);}).join('') : '<p style="color:var(--muted);font-size:12px;">Hali usta yoq</p>';
-  oEl.innerHTML = RH_OPERATORLAR.length ? RH_OPERATORLAR.map(function(x){return rhSozRow('operatorlar','ism',x);}).join('') : '<p style="color:var(--muted);font-size:12px;">Hali operator yoq</p>';
+  uEl.innerHTML = ustaFaol.length ? ustaFaol.map(function(x){return rhSozRow('ustalar','ism',x);}).join('') : '<p style="color:var(--muted);font-size:12px;">Hali usta yoq</p>';
+  oEl.innerHTML = opFaol.length ? opFaol.map(function(x){return rhSozRow('operatorlar','ism',x);}).join('') : '<p style="color:var(--muted);font-size:12px;">Hali operator yoq</p>';
 }
 
 function renderRhAll(){
