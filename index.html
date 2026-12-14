@@ -3454,7 +3454,12 @@ function renderOpOgohlantirish(){
     if (c[o.status]!==undefined) c[o.status]++;
     if (o.status==='Yangi' && o.ts && (now-o.ts) > 86400000) eskiYangi++;
     var kelgan = o.ts||0;
-    if (kelgan && !o.topshirilganSana) {
+    // Hali mijozga topshirilganligi belgilanmagan VA hali to'lanmagan (tugallanmagan) zayavkalar
+    // "hozir servisda turibdi" deb hisoblanadi. Agar to'langan bo'lsa — eski yozuvlarda bu maydon
+    // to'ldirilmagan bo'lishi mumkin, lekin to'lov qilingan degani odatda mashina olib ketilgan
+    // degani, shuning uchun bunday zayavkalar bu ogohlantirishga kirmaydi.
+    var tugallanmagan = (o.status!=='Tolandi' && o.status!=='BekorTolandi');
+    if (kelgan && !o.topshirilganSana && tugallanmagan) {
       var kun = Math.floor((now-kelgan)/86400000);
       if (kun > 10) uzoqTurgan.push({o:o, kun:kun});
     }
