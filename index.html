@@ -2216,7 +2216,13 @@ function addZapchast(btn) {
 }
 function saveServiceUsta(id,xi,value) {
   var o=orders.find(function(x){return String(x.id)===String(id);}); if(!o||!o.xizmatlar||!o.xizmatlar[xi])return;
-  o.xizmatlar[xi].usta=(value||'').trim(); save(); updateInSupabase(o);
+  o.xizmatlar[xi].usta=(value||'').trim();
+  if (o.xizmatlar[xi].usta !== 'Boshqa') o.xizmatlar[xi].boshqaIsm = '';
+  save(); updateInSupabase(o); openDet(id);
+}
+function saveServiceBoshqaIsm(id,xi,value) {
+  var o=orders.find(function(x){return String(x.id)===String(id);}); if(!o||!o.xizmatlar||!o.xizmatlar[xi])return;
+  o.xizmatlar[xi].boshqaIsm=(value||'').trim(); save(); updateInSupabase(o);
 }
 function toggleServiceRol(id,xi) {
   var o=orders.find(function(x){return String(x.id)===String(id);}); if(!o||!o.xizmatlar||!o.xizmatlar[xi])return;
@@ -2706,7 +2712,11 @@ function openDet(id) {
         return '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);">' +
           '<div style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;"><span style="font-size:13px;font-weight:700;">'+x.name+'</span>' +
           '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
-          '<input value="'+(x.usta||'')+'" placeholder="Usta ismi" onchange="saveServiceUsta(\''+id+'\','+xi+',this.value)" style="max-width:150px;padding:5px 8px;font-size:11px;border:1px solid var(--border);border-radius:7px;">' +
+          '<select onchange="saveServiceUsta(\''+id+'\','+xi+',this.value)" style="max-width:150px;padding:5px 8px;font-size:11px;border:1px solid var(--border);border-radius:7px;background:#fff;">' +
+            '<option value="">Usta tanlang</option>' +
+            (USTALAR_LIST||[]).map(function(u){ return '<option value="'+u+'"'+(x.usta===u?' selected':'')+'>'+u+'</option>'; }).join('') +
+          '</select>' +
+          (x.usta==='Boshqa' ? '<input value="'+(x.boshqaIsm||'')+'" placeholder="Aynan kim (ixtiyoriy)" onchange="saveServiceBoshqaIsm(\''+id+'\','+xi+',this.value)" style="max-width:130px;padding:5px 8px;font-size:11px;border:1px solid var(--border);border-radius:7px;">' : '') +
           '<span onclick="toggleServiceRol(\''+id+'\','+xi+')" style="cursor:pointer;padding:4px 9px;border-radius:20px;font-size:10px;font-weight:800;border:1.5px solid '+((x.rol==='yordamchi')?'var(--border)':'var(--g)')+';background:'+((x.rol==='yordamchi')?'var(--bg)':'var(--gl)')+';color:'+((x.rol==='yordamchi')?'var(--muted)':'var(--gd)')+';white-space:nowrap;">'+((x.rol==='yordamchi')?'🤝 Yordamchi':'⭐ Asosiy')+'</span>' +
           '</div></div>' +
           '<div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">' +
