@@ -3817,12 +3817,15 @@ function renderRhKPI(){
 }
 
 // Har bir xizmatga biriktirilgan ustaning 30% ulushini hisoblash (haqiqiy per-service model)
-function rhUstaShares(ordersList){
+var RH_NOMALUM_USTA = "Aniqlanishi kerak"; // hali kim ekanligi aniqlanmagan xizmatlar uchun belgi
+
+function rhUstaShares(ordersList, includeNomalum){
   var byUsta = {}; // {ism: {asosiy:n, yordamchi:n, xSum:0, share:0}}
   ordersList.forEach(function(o){
     (o.xizmatlar||[]).forEach(function(x){
       var usta = (x.usta||'').trim();
       if(!usta) return;
+      if(usta === RH_NOMALUM_USTA && !includeNomalum) return;
       if(!byUsta[usta]) byUsta[usta] = {asosiy:0, yordamchi:0, xSum:0, share:0};
       var rol = x.rol==='yordamchi' ? 'yordamchi' : 'asosiy';
       byUsta[usta][rol]++;
@@ -3916,8 +3919,8 @@ function renderRhGarajDonut(){
     '<div style="text-align:center;margin-top:8px;font-size:11px;color:var(--muted);font-weight:800;">Jami: '+total+' ta</div>';
 }
 
-function rhUstaTableRows(list){
-  var stats = rhUstaShares(list);
+function rhUstaTableRows(list, includeNomalum){
+  var stats = rhUstaShares(list, includeNomalum);
   var names = Object.keys(stats);
   var rows = names.map(function(n){
     var s = stats[n];
@@ -3930,10 +3933,10 @@ function rhUstaTableRows(list){
   rows += '<tr class="rh-total"><td colspan="3">JAMI</td><td>'+fmt(totalX)+'</td><td>'+fmt(Math.round(totalShare))+'</td></tr>';
   return '<thead><tr><th>Usta</th><th>Roli</th><th>Xizmatlar soni</th><th>Xizmat summasi</th><th>30%</th></tr></thead><tbody>'+(rows||'')+'</tbody>';
 }
-function renderRhUstaTable(){ document.getElementById('rh-ustaTable').innerHTML = rhUstaTableRows(rhDashboardOrders()); }
+function renderRhUstaTable(){ document.getElementById('rh-ustaTable').innerHTML = rhUstaTableRows(rhDashboardOrders(), true); }
 
 function renderRhUstalarFull(){
-  var stats = rhUstaShares(rhActiveOrders().filter(function(o){return rhInPeriod(o,'rh-ustaDavr');}));
+  var stats = rhUstaShares(rhActiveOrders().filter(function(o){return rhInPeriod(o,'rh-ustaDavr');}), true);
   var activeNames = RH_USTALAR.filter(function(x){return x.faol;}).map(function(x){return x.ism;});
   var names = activeNames.concat(Object.keys(stats).filter(function(n){return activeNames.indexOf(n)===-1;}));
   names.forEach(function(n){ if(!stats[n]) stats[n]={asosiy:0,yordamchi:0,xSum:0,share:0}; });
@@ -4214,7 +4217,7 @@ function rhDownloadReport(){
     var byUsta = {};
     (o.xizmatlar||[]).forEach(function(x){
       var usta = (x.usta||'').trim();
-      if(!usta) return;
+      if(!usta || usta===RH_NOMALUM_USTA) return; // "Aniqlanishi kerak" belgisi haqiqiy tolov hisobotiga kirmaydi
       if(!byUsta[usta]) byUsta[usta] = {names:[], xSum:0};
       byUsta[usta].names.push(x.name);
       byUsta[usta].xSum += (x.price||0);
