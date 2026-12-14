@@ -757,7 +757,7 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
       <div class="op-topbar">
         <div><div class="op-h1">Operator paneli</div><div class="op-sub">Panda Avtoservis — Ish jarayonini boshqarish</div></div>
         <div style="display:flex;align-items:center;gap:10px;">
-          <select id="op-statDavr" onchange="renderOpStats()" style="padding:11px 14px;border:1.5px solid var(--line,#eee);border-radius:11px;font-family:Nunito,sans-serif;font-size:12.5px;font-weight:700;background:#fff;">
+          <select id="op-statDavr" onchange="renderOpStats();renderOpTable();" style="padding:11px 14px;border:1.5px solid var(--line,#eee);border-radius:11px;font-family:Nunito,sans-serif;font-size:12.5px;font-weight:700;background:#fff;">
             <option value="today">Bugun</option><option value="yesterday">Kecha</option>
             <option value="week">Shu hafta</option><option value="month" selected>Shu oy</option>
             <option value="lastmonth">O'tgan oy</option><option value="all">Hammasi</option>
@@ -3486,7 +3486,9 @@ function renderOpTable(){
     var mq = !q || (o.ismi||'').toLowerCase().indexOf(q)>-1 || (o.tel||'').indexOf(q)>-1 || (o.raqam||'').toLowerCase().indexOf(q)>-1 || (o.vin||'').toLowerCase().indexOf(q)>-1 || (o.mashina||'').toLowerCase().indexOf(q)>-1 || String(o.id).toLowerCase().indexOf(q)>-1;
     var mf = !fs || o.status===fs || (fs==='Bekor' && o.status==='BekorTolandi');
     var mu = !fu || opOrderUstaNames(o).indexOf(fu)>-1;
-    return mq && mf && mu;
+    // Qidirish bo'sh bo'lsa — tanlangan davr bo'yicha cheklaymiz (default: shu oy). Qidirilganda davr cheklovi olib tashlanadi.
+    var mp = q ? true : rhInPeriod(o, 'op-statDavr');
+    return mq && mf && mu && mp;
   });
 
   document.getElementById('op-tbody').innerHTML = filtered.map(function(o){
