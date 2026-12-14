@@ -176,292 +176,9 @@ textarea{resize:vertical;min-height:68px;}
   .nact{display:none!important;}
   #lock{display:none!important;}
 }
-
-/* ═══ ADMIN MODULE STYLES (scoped with adm- prefix) ═══ */
-#admin-app{display:none;}
-
-:root{
-  --yellow:#FFB800;
-  --yellow-deep:#E6A400;
-  --black:#1A1A1A;
-  --black-soft:#2A2A2A;
-  --white:#FFFFFF;
-  --cream:#FAFAF8;
-  --line:#EEEEEC;
-  --muted:#8A8A85;
-  --danger:#D64545;
-}
-*{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--black);}
-.adm-app{display:flex;min-height:100vh;}
-
-/* SIDEBAR */
-.adm-sidebar{width:248px;background:var(--black);color:#fff;display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;}
-.adm-brand{padding:26px 22px 22px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.08);}
-.adm-brand img{width:46px;height:46px;object-fit:contain;border-radius:12px;background:rgba(255,184,0,.12);}
-.adm-brand-txt{font-family:'Unbounded',sans-serif;font-weight:900;font-size:15px;line-height:1.2;}
-.adm-brand-txt span{display:block;font-family:'Nunito',sans-serif;font-weight:800;font-size:10px;letter-spacing:1.5px;color:var(--yellow);margin-top:2px;}
-.adm-nav{padding:18px 14px;flex:1;}
-.adm-nlink{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;color:rgba(255,255,255,.65);font-weight:800;font-size:14px;text-decoration:none;margin-bottom:4px;cursor:pointer;transition:.15s;}
-.adm-nlink:hover{background:rgba(255,255,255,.06);color:#fff;}
-.adm-nlink.adm-on{background:var(--yellow);color:var(--black);}
-.adm-nlink .adm-ic{font-size:17px;width:20px;text-align:center;}
-.adm-sidebar-foot{padding:16px 14px;border-top:1px solid rgba(255,255,255,.08);}
-.adm-profile{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:12px;margin-bottom:6px;}
-.adm-avatar{width:34px;height:34px;border-radius:50%;background:var(--yellow);color:var(--black);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;}
-.adm-pname{font-size:13px;font-weight:800;}
-.adm-prole{font-size:10.5px;color:rgba(255,255,255,.5);font-weight:700;}
-.adm-logout{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:12px;color:rgba(255,255,255,.55);font-weight:800;font-size:13px;cursor:pointer;}
-.adm-logout:hover{background:rgba(255,255,255,.06);color:#fff;}
-
-/* MAIN */
-.adm-main{flex:1;min-width:0;padding:28px 32px 60px;}
-.adm-topbar{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;flex-wrap:wrap;gap:14px;}
-.adm-h1{font-family:'Unbounded',sans-serif;font-size:24px;font-weight:900;letter-spacing:-.3px;}
-.adm-sub{color:var(--muted);font-size:13px;font-weight:700;margin-top:4px;}
-.adm-dt-pill{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 16px;font-size:13px;font-weight:800;color:var(--black-soft);display:flex;align-items:center;gap:8px;}
-
-/* STAT CARDS */
-.adm-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px;}
-.adm-stat{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 16px 15px;}
-.adm-stat .adm-sic{width:38px;height:38px;border-radius:10px;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px;}
-.adm-stat .adm-sval{font-family:'Space Mono',monospace;font-size:24px;font-weight:700;}
-.adm-stat .adm-slbl{font-size:11.5px;color:var(--muted);font-weight:800;margin-top:2px;}
-
-/* PANEL */
-.adm-panel{background:#fff;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;}
-.adm-panel-hd{padding:18px 20px;border-bottom:1.5px solid var(--line);}
-.adm-panel-hd h2{font-family:'Unbounded',sans-serif;font-size:15px;font-weight:800;}
-.adm-toolbar{display:flex;gap:10px;padding:14px 20px;border-bottom:1.5px solid var(--line);flex-wrap:wrap;}
-.adm-toolbar input, .adm-toolbar select{padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;background:var(--cream);}
-.adm-toolbar input{flex:1;min-width:180px;}
-
-table{width:100%;border-collapse:collapse;}
-th{text-align:left;padding:12px 16px;font-size:10.5px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;border-bottom:1.5px solid var(--line);white-space:nowrap;}
-td{padding:14px 16px;font-size:13px;border-bottom:1px solid var(--line);vertical-align:top;}
-tr.adm-row:hover{background:#FFFDF5;cursor:pointer;}
-.adm-idc{font-family:'Space Mono',monospace;font-weight:700;color:var(--yellow-deep);}
-.adm-badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:10.5px;font-weight:900;white-space:nowrap;}
-.adm-b-yangi{background:#FFF4D6;color:#8A6300;}
-.adm-b-diag{background:#F3E8FF;color:#6B21A8;}
-.adm-b-kel{background:#E0F2FE;color:#075985;}
-.adm-b-jar{background:#DCFCE7;color:#166534;}
-.adm-b-yak{background:#FFE8CC;color:#9A3412;}
-.adm-b-tol{background:#DCFCE7;color:#166534;}
-.adm-b-bekor{background:#FEE2E2;color:#991B1B;}
-.adm-holat-kut{color:#8A6300;font-weight:800;font-size:12px;}
-.adm-holat-qold{color:#166534;font-weight:800;font-size:12px;}
-.adm-viewbtn{width:32px;height:32px;border-radius:9px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;}
-.adm-viewbtn:hover{border-color:var(--yellow);}
-
-.adm-cta-row{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;margin-top:20px;background:var(--black);border-radius:18px;color:#fff;}
-.adm-cta-l{display:flex;align-items:center;gap:16px;}
-.adm-cta-l img{width:54px;height:54px;object-fit:contain;border-radius:14px;background:rgba(255,184,0,.15);}
-.adm-cta-title{font-family:'Unbounded',sans-serif;font-weight:800;font-size:15px;}
-.adm-cta-sub{color:rgba(255,255,255,.5);font-size:12px;font-weight:700;margin-top:2px;}
-.adm-btn-yellow{background:var(--yellow);color:var(--black);border:none;padding:13px 22px;border-radius:12px;font-weight:900;font-size:13.5px;cursor:pointer;white-space:nowrap;}
-
-/* DETAIL SLIDE-OVER */
-.adm-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:200;}
-.adm-overlay.adm-on{display:block;}
-.adm-detail{position:fixed;top:0;right:0;height:100vh;width:400px;max-width:92vw;background:#fff;z-index:201;transform:translateX(100%);transition:transform .25s ease;overflow-y:auto;box-shadow:-8px 0 30px rgba(0,0,0,.15);}
-.adm-detail.adm-on{transform:translateX(0);}
-.adm-d-hd{padding:20px;border-bottom:1.5px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;}
-.adm-d-hd h3{font-family:'Unbounded',sans-serif;font-size:15px;font-weight:900;}
-.adm-d-cls{background:var(--cream);border:none;width:32px;height:32px;border-radius:9px;font-size:16px;cursor:pointer;}
-.adm-d-body{padding:20px;}
-.adm-d-sec{margin-bottom:18px;}
-.adm-d-lbl{font-size:10.5px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;}
-.adm-d-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;}
-.adm-d-row b{font-weight:800;}
-.adm-notice{background:#FFF8E6;border:1.5px solid var(--yellow);border-radius:12px;padding:12px 14px;font-size:12px;font-weight:700;color:#8A6300;display:flex;gap:8px;align-items:flex-start;margin-top:16px;}
-.adm-d-actions{display:flex;gap:8px;padding:16px 20px;border-top:1.5px solid var(--line);}
-.adm-d-actions button{flex:1;padding:12px;border-radius:11px;font-weight:800;font-size:13px;cursor:pointer;border:1.5px solid var(--line);background:#fff;}
-.adm-d-actions button.adm-primary{background:var(--black);color:#fff;border-color:var(--black);}
-
-/* YANGI ZAYAVKA MODAL */
-.adm-modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:400;align-items:flex-start;justify-content:center;overflow-y:auto;padding:40px 16px;}
-.adm-modal-ov.adm-on{display:flex;}
-.adm-modal-box{background:#fff;border-radius:20px;width:100%;max-width:560px;overflow:hidden;}
-.adm-m-hd{padding:22px 24px;border-bottom:1.5px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:var(--black);}
-.adm-m-hd h3{font-family:'Unbounded',sans-serif;color:#fff;font-size:16px;font-weight:900;}
-.adm-m-hd .adm-d-cls{background:rgba(255,255,255,.12);color:#fff;}
-.adm-m-body{padding:24px;max-height:70vh;overflow-y:auto;}
-.adm-f-sec{margin-bottom:20px;}
-.adm-f-sec-title{font-size:11px;font-weight:900;color:var(--yellow-deep);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
-.adm-f-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
-.adm-f-row.adm-single{grid-template-columns:1fr;}
-.adm-f-lbl{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;display:block;}
-.adm-f-input, .adm-f-textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font-family:'Nunito',sans-serif;font-size:13.5px;font-weight:700;background:var(--cream);color:var(--black);}
-.adm-f-textarea{min-height:70px;resize:vertical;}
-.adm-f-input:focus, .adm-f-textarea:focus{outline:none;border-color:var(--yellow);background:#fff;}
-.adm-chip-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
-.adm-chip{padding:12px 8px;border:1.5px solid var(--line);border-radius:11px;text-align:center;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;background:var(--cream);}
-.adm-chip.adm-on{border-color:var(--yellow);background:#FFF8E6;color:#8A6300;}
-.adm-chip .adm-cic{font-size:19px;display:block;margin-bottom:3px;}
-.adm-holat-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.adm-m-ftr{display:flex;gap:10px;padding:18px 24px;border-top:1.5px solid var(--line);}
-.adm-m-ftr button{flex:1;padding:13px;border-radius:12px;font-weight:900;font-size:14px;cursor:pointer;border:1.5px solid var(--line);background:#fff;}
-.adm-m-ftr button.adm-primary{background:var(--yellow);border-color:var(--yellow);color:var(--black);}
-.adm-required{color:var(--danger);}
-
-@media (max-width: 900px){
-  .adm-sidebar{position:fixed;left:-260px;z-index:300;transition:left .2s;box-shadow:8px 0 30px rgba(0,0,0,.2);}
-  .adm-sidebar.adm-open{left:0;}
-  .adm-main{padding:18px 16px 60px;}
-  .adm-stats{grid-template-columns:1fr 1fr;}
-  table{display:block;overflow-x:auto;white-space:nowrap;}
-  .adm-mobile-topbar{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
-  .adm-burger{width:40px;height:40px;border-radius:10px;background:var(--black);color:var(--yellow);border:none;font-size:18px;cursor:pointer;flex-shrink:0;}
-}
-@media (min-width: 901px){ .adm-mobile-topbar{display:none;} }
-
 </style>
 </head>
 <body>
-<div id="admin-app">
-
-
-<div class="adm-app">
-  <aside class="adm-sidebar" id="sidebar">
-    <div class="adm-brand">
-      <img src="" class="adm-logo-img" alt="Panda">
-      <div class="adm-brand-txt">PANDA<span>SERVICE</span></div>
-    </div>
-    <nav class="adm-nav">
-      <div class="adm-nlink adm-on" id="nav-zayavkalar" onclick="showAdminList()"><span class="adm-ic">📝</span> Zayavkalar</div>
-      <div class="adm-nlink" onclick="openAdminForm()"><span class="adm-ic">➕</span> Yangi zayavka</div>
-      <div class="adm-nlink"><span class="adm-ic">👤</span> Profil</div>
-    </nav>
-    <div class="adm-sidebar-foot">
-      <div class="adm-profile">
-        <div class="adm-avatar">A</div>
-        <div><div class="adm-pname">Admin</div><div class="adm-prole">Qabul bo'limi</div></div>
-      </div>
-      <div class="adm-logout"><span class="adm-ic">🚪</span> Chiqish</div>
-    </div>
-  </aside>
-
-  <main class="adm-main">
-    <div class="adm-mobile-topbar">
-      <button class="adm-burger" onclick="document.getElementById('sidebar').classList.toggle('adm-open')">☰</button>
-      <div class="adm-h1" style="font-size:18px;">Zayavkalar</div>
-    </div>
-
-    <div class="adm-topbar">
-      <div>
-        <div class="adm-h1">Zayavkalar</div>
-        <div class="adm-sub">Barcha zayavkalar ro'yxati</div>
-      </div>
-      <div class="adm-dt-pill">📅 11.08.2026 &nbsp; 🕐 09:17</div>
-    </div>
-
-    <div class="adm-stats" id="statGrid"></div>
-
-    <div class="adm-panel">
-      <div class="adm-toolbar">
-        <input id="admSearch" oninput="renderAdminTable()" placeholder="🔍 Qidirish (ism, tel, raqam, VIN...)">
-        <select id="admStatusFilter" onchange="renderAdminTable()">
-          <option value="">Barcha statuslar</option>
-          <option value="Yangi">Yangi qabul</option>
-          <option value="Diagnostika">Diagnostika</option>
-          <option value="Kelishildi">Kelishildi</option>
-          <option value="Jarayonda">Jarayonda</option>
-          <option value="Yakun">Yakunlandi / To'lov kutilmoqda</option>
-          <option value="Tolandi">To'landi</option>
-          <option value="Bekor">Xizmat ko'rsatilmadi</option>
-        </select>
-      </div>
-      <table>
-        <thead><tr>
-          <th>ID</th><th>Kelgan vaqt</th><th>Mijoz / Manba</th><th>Avtomobil</th><th>Raqam / VIN</th><th>Muammo</th><th>Status</th><th>Holat</th><th></th>
-        </tr></thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </div>
-
-    <div class="adm-cta-row">
-      <div class="adm-cta-l">
-        <img src="" class="adm-logo-img" alt="Panda">
-        <div><div class="adm-cta-title">Yangi zayavka yaratish</div><div class="adm-cta-sub">Yangi mijozni qabul qilish va zayavka ochish</div></div>
-      </div>
-      <button class="adm-btn-yellow" onclick="openAdminForm()">+ Yangi zayavka</button>
-    </div>
-  </main>
-</div>
-
-<div class="adm-overlay" id="ov" onclick="closeAdminDetail()"></div>
-<div class="adm-detail" id="detail">
-  <div class="adm-d-hd"><h3 id="d-title">Zayavka</h3><button class="adm-d-cls" onclick="closeAdminDetail()">×</button></div>
-  <div class="adm-d-body" id="d-body"></div>
-  <div class="adm-d-actions">
-    <button onclick="closeAdminDetail()">Yopish</button>
-    <button class="adm-primary" onclick="admOpenNakladnoy()">🧾 Nakladnoy</button>
-  </div>
-</div>
-
-<div class="adm-modal-ov" id="formOv">
-  <div class="adm-modal-box">
-    <div class="adm-m-hd"><h3>➕ Yangi zayavka</h3><button class="adm-d-cls" onclick="closeAdminForm()">×</button></div>
-    <div class="adm-m-body">
-
-      <div class="adm-f-sec">
-        <div class="adm-f-sec-title">👤 Mijoz ma'lumotlari</div>
-        <div class="adm-f-row">
-          <div><span class="adm-f-lbl">Ism-familiya</span><input class="adm-f-input" id="fm-ismi" placeholder="Arslan Karimov"></div>
-          <div><span class="adm-f-lbl">Telefon</span><input class="adm-f-input" id="fm-tel" placeholder="+998 90 123 45 67"></div>
-        </div>
-      </div>
-
-      <div class="adm-f-sec">
-        <div class="adm-f-sec-title">🚗 Avtomobil ma'lumotlari</div>
-        <div class="adm-f-row">
-          <div><span class="adm-f-lbl">Marka / Model</span><input class="adm-f-input" id="fm-mashina" placeholder="BYD Yuan Up"></div>
-          <div><span class="adm-f-lbl">Yili</span><input class="adm-f-input" id="fm-yili" placeholder="2024"></div>
-        </div>
-        <div class="adm-f-row">
-          <div><span class="adm-f-lbl">Davlat raqami</span><input class="adm-f-input" id="fm-raqam" placeholder="01X 070 XX"></div>
-          <div><span class="adm-f-lbl">VIN</span><input class="adm-f-input" id="fm-vin" placeholder="LCOE12..." style="text-transform:uppercase;"></div>
-        </div>
-      </div>
-
-      <div class="adm-f-sec">
-        <div class="adm-f-sec-title">📍 Zayavka manbai</div>
-        <div class="adm-chip-row" id="manbaChips">
-          <div class="adm-chip adm-on" data-v="mijoz" onclick="pickAdminManba(this)"><span class="adm-cic">👤</span>Mijozning o'zi</div>
-          <div class="adm-chip" data-v="avtosalon" onclick="pickAdminManba(this)"><span class="adm-cic">🏢</span>Avtosalon</div>
-          <div class="adm-chip" data-v="hamkor" onclick="pickAdminManba(this)"><span class="adm-cic">🤝</span>Hamkor</div>
-        </div>
-        <div id="salonField" style="display:none;margin-top:10px;">
-          <span class="adm-f-lbl">Salon nomi</span><input class="adm-f-input" id="fm-salon" placeholder="ABC AUTO">
-        </div>
-      </div>
-
-      <div class="adm-f-sec">
-        <div class="adm-f-sec-title">💬 Muammo</div>
-        <textarea class="adm-f-textarea" id="fm-muammo" placeholder="Mijoz aytgan muammo..."></textarea>
-      </div>
-
-      <div class="adm-f-sec" style="margin-bottom:4px;">
-        <div class="adm-f-sec-title">🪑 Mijoz holati</div>
-        <div class="adm-holat-row" id="holatChips">
-          <div class="adm-chip adm-on" data-v="kutadi" onclick="pickAdminHolat(this)"><span class="adm-cic">🪑</span>Kutib turadi</div>
-          <div class="adm-chip" data-v="mashinani_qoldirdi" onclick="pickAdminHolat(this)"><span class="adm-cic">🚗</span>Mashinani qoldirdi</div>
-        </div>
-      </div>
-
-    </div>
-    <div class="adm-m-ftr">
-      <button onclick="closeAdminForm()">Bekor</button>
-      <button class="adm-primary" onclick="submitAdminForm()">✅ Zayavka yaratish</button>
-    </div>
-  </div>
-</div>
-
-
-
-</div>
-
 
 <!-- LOCK SCREEN -->
 <div id="lock" class="on">
@@ -472,14 +189,13 @@ tr.adm-row:hover{background:#FFFDF5;cursor:pointer;}
     <button class="lock-role-btn active" id="lr-admin" onclick="selectRole('admin')">👩 Admin</button>
     <button class="lock-role-btn" id="lr-operator" onclick="selectRole('operator')">🔧 Operator</button>
     <button class="lock-role-btn" id="lr-rahbar" onclick="selectRole('rahbar')">👔 Rahbar</button>
+    <button class="lock-role-btn" id="lr-crm" onclick="selectRole('crm')" style="background:rgba(255,165,0,.25);border-color:rgba(255,165,0,.6);">📞 CRM</button>
   </div>
   <div class="lock-pin-dots" id="lock-dots">
     <div class="lock-pin-dot" id="ld0"></div>
     <div class="lock-pin-dot" id="ld1"></div>
     <div class="lock-pin-dot" id="ld2"></div>
     <div class="lock-pin-dot" id="ld3"></div>
-    <div class="lock-pin-dot" id="ld4"></div>
-    <div class="lock-pin-dot" id="ld5"></div>
   </div>
   <div class="lock-pin-grid">
     <button class="lock-btn" onclick="lockPress('1')">1</button>
@@ -496,6 +212,40 @@ tr.adm-row:hover{background:#FFFDF5;cursor:pointer;}
   </div>
   <div class="lock-err" id="lock-err"></div>
   <div style="margin-top:16px;font-size:11px;color:rgba(255,255,255,.5);">Barcha rollar uchun kod kerak</div>
+</div>
+
+<!-- CRM PAGE -->
+<div id="crm-ov" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:400;overflow-y:auto;padding-bottom:80px;">
+  <div style="background:linear-gradient(135deg,#E65100,#FF8F00);padding:20px 16px 16px;color:#fff;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-family:Unbounded,sans-serif;font-size:16px;font-weight:900;">📞 CRM</div>
+        <div style="font-size:11px;opacity:.8;margin-top:2px;">Mijozlar bilan aloqa</div>
+      </div>
+      <button onclick="crmLogout()" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:8px 14px;border-radius:10px;font-family:Nunito,sans-serif;font-weight:800;cursor:pointer;">Chiqish</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;" id="crm-stats"></div>
+  </div>
+  <div style="padding:12px 16px;">
+    <input id="crm-search" oninput="renderCRM()" placeholder="🔍 Mijoz ismi yoki telefon..." style="width:100%;padding:10px 14px;border:2px solid var(--border);border-radius:12px;font-family:Nunito,sans-serif;font-size:13px;background:var(--bg);box-sizing:border-box;">
+  </div>
+  <div style="padding:0 16px 12px;display:flex;gap:8px;overflow-x:auto;">
+    <button onclick="crmFilter('all')" id="cf-all" style="padding:6px 14px;border-radius:20px;border:2px solid #E65100;background:#E65100;color:#fff;font-family:Nunito,sans-serif;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;">Barchasi</button>
+    <button onclick="crmFilter('pending')" id="cf-pending" style="padding:6px 14px;border-radius:20px;border:2px solid var(--border);background:var(--bg);color:var(--muted);font-family:Nunito,sans-serif;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;">⏳ Kutilmoqda</button>
+    <button onclick="crmFilter('rozi')" id="cf-rozi" style="padding:6px 14px;border-radius:20px;border:2px solid var(--border);background:var(--bg);color:var(--muted);font-family:Nunito,sans-serif;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;">✅ Rozi</button>
+    <button onclick="crmFilter('etiroz')" id="cf-etiroz" style="padding:6px 14px;border-radius:20px;border:2px solid var(--border);background:var(--bg);color:var(--muted);font-family:Nunito,sans-serif;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;">❌ Etiroz</button>
+  </div>
+  <div id="crm-list" style="padding:0 16px;"></div>
+  <div id="etiroz-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:600;align-items:center;justify-content:center;padding:20px;">
+    <div style="background:var(--bg);border-radius:16px;padding:20px;width:100%;max-width:400px;">
+      <div style="font-size:15px;font-weight:900;margin-bottom:12px;">❌ Etiroz sababi</div>
+      <textarea id="etiroz-text" placeholder="Qisqacha yozing..." style="width:100%;min-height:80px;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:Nunito,sans-serif;font-size:13px;resize:none;box-sizing:border-box;"></textarea>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button onclick="closeEtiroz()" style="flex:1;padding:10px;border:2px solid var(--border);border-radius:10px;background:var(--bg);font-family:Nunito,sans-serif;font-weight:800;cursor:pointer;">Bekor</button>
+        <button onclick="saveEtiroz()" style="flex:1;padding:10px;background:#c62828;color:#fff;border:none;border-radius:10px;font-family:Nunito,sans-serif;font-weight:800;cursor:pointer;">Saqlash</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- HISOBOT MODAL -->
@@ -569,7 +319,6 @@ tr.adm-row:hover{background:#FFFDF5;cursor:pointer;}
       <div class="fg"><label>Model *</label><input id="f-mashina" placeholder="BYD Atto 3..."></div>
       <div class="fg"><label>Davlat raqami</label><input id="f-raqam" placeholder="01 A 123 BC"></div>
       <div class="fg"><label>Muammo</label><textarea id="f-muammo" placeholder="Mijoz nima deyapti..."></textarea></div>
-      <div class="fg"><label>Usta</label><input id="f-usta" placeholder="Usta ismi..."></div>
     </div>
     <div class="card" style="border:2px solid #80CBC4;">
       <div class="ct" style="color:#00695C;">🎟️ Voucher (ixtiyoriy)</div>
@@ -592,7 +341,6 @@ tr.adm-row:hover{background:#FFFDF5;cursor:pointer;}
       <div class="fg"><label>Mashina modeli (ixtiyoriy)</label><input id="f2-mashina" placeholder="BYD Atto 3..."></div>
       <div class="fg"><label>Davlat raqami (ixtiyoriy)</label><input id="f2-raqam" placeholder="01 A 123 BC"></div>
       <div class="fg"><label>Muammo</label><textarea id="f2-muammo" placeholder="Mijoz nima deyapti..."></textarea></div>
-      <div class="fg"><label>Usta</label><input id="f2-usta" placeholder="Usta ismi..."></div>
     </div>
     <div class="card" style="border:2px solid #CE93D8;">
       <div class="ct" style="color:#6A1B9A;">🏢 Avtosalon ma'lumoti</div>
@@ -631,6 +379,12 @@ tr.adm-row:hover{background:#FFFDF5;cursor:pointer;}
     <div class="ct" style="margin-bottom:8px;">✏️ Qoshimcha</div>
     <div id="clist"></div>
     <button class="btn-s" onclick="addC()" style="width:100%;margin-top:6px;">+ Xizmat qoshish</button>
+    <!-- AKTIVATSIYA: xizmat va zapchastlardan alohida hisob -->
+    <div style="margin-top:14px;padding-top:12px;border-top:2px dashed #D7CCFF;">
+      <div style="font-size:11px;font-weight:900;color:#6A1B9A;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">💻 Aktivatsiya</div>
+      <div id="alist"></div>
+      <button class="btn-s" onclick="addA()" style="width:100%;margin-top:6px;border-color:#B39DDB;color:#6A1B9A;background:#F3E5F5;">+ Aktivatsiya qo‘shish</button>
+    </div>
     <!-- ZAPCHASTLAR -->
     <div style="margin-top:14px;padding-top:12px;border-top:2px dashed #FFE0B2;">
       <div style="font-size:11px;font-weight:900;color:#E65100;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">⚙️ Zapchastlar</div>
@@ -750,6 +504,9 @@ tr.adm-row:hover{background:#FFFDF5;cursor:pointer;}
       <input type="hidden" id="tov-type" value="Naqd">
       <input type="hidden" id="tov-mode" value="full">
       <div id="tov-info" style="display:none;background:#FCE4EC;color:#880E4F;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:12px;"></div>
+      <label style="display:block;font-weight:800;margin:10px 0 6px;">To‘lov summasi (so‘m)</label>
+      <input id="tov-amount" type="number" min="1" step="1" inputmode="numeric" placeholder="Summani kiriting" style="width:100%;box-sizing:border-box;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:18px;font-weight:800;margin-bottom:14px;">
+      <div id="tov-balance" style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:12px;"></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
         <div class="tc-chip on" onclick="pickTov(this,'Naqd')"><div style="font-size:28px;margin-bottom:4px;">💵</div><div style="font-size:14px;font-weight:800;">Naqd</div></div>
         <div class="tc-chip" onclick="pickTov(this,'Payme')"><div style="font-size:28px;margin-bottom:4px;">📱</div><div style="font-size:14px;font-weight:800;">Payme</div></div>
@@ -823,16 +580,13 @@ async function loadFromSupabase() {
         return {
           id: r.id, sana: r.sana, ismi: r.ismi, tel: r.tel,
           mashina: r.mashina, raqam: r.raqam || '', muammo: r.muammo || '',
-          xizmatlar: r.xizmatlar || [], xStr: r.xstr || '',
+          xizmatlar: r.xizmatlar || [], aktivatsiyalar: r.aktivatsiyalar || [], xStr: r.xstr || '',
           usta: r.usta||'',
           izoh: r.izoh||'',
           hasDiag: r.has_diag, diagP: r.diag_p, diag: r.diag || '',
           xT: r.x_total, jami: r.jami, status: r.status,
           tolov: r.tolov || '', nakType: r.nak_type || 'full',
-          hist: r.hist || [], zapchastlar: r.zapchastlar || [], zT: r.z_total || 0, vin: r.vin || '', salon: r.salon || '', voucher: r.voucher || '', tip: r.tip || 'z1', crmStatus: r.crm_status || 'pending', crmNote: r.crm_note || '', ts: r.ts,
-          manba: r.manba || '', mijoz_holati: r.mijoz_holati || '', yili: r.yili || '',
-          filial: r.filial || '', deleted_at: r.deleted_at || null, deleted_by: r.deleted_by || null,
-          ustalar: r.ustalar || []
+          hist: r.hist || [], zapchastlar: r.zapchastlar || [], zT: r.z_total || 0, vin: r.vin || '', salon: r.salon || '', voucher: r.voucher || '', tip: r.tip || 'z1', crmStatus: r.crm_status || 'pending', crmNote: r.crm_note || '', ts: r.ts
         };
       });
       // Lokal va Supabase ma'lumotlarni birlashtirish (Supabase ustunlik qiladi)
@@ -845,8 +599,8 @@ async function loadFromSupabase() {
       merged.sort(function(a, b) { return (b.ts || 0) - (a.ts || 0); });
       orders = merged;
       save();
-      if (currentRole === 'admin') { renderAdminStats(); renderAdminTable(); }
-      else { renderO(); renderStats(); }
+      renderO();
+      renderStats();
       toast('✅ ' + data.length + ' ta zaявka yuklandi');
     } else if (Array.isArray(data) && data.length === 0) {
       // Supabase bo'sh - lokal ma'lumotlarni ko'rsatamiz
@@ -866,16 +620,13 @@ async function saveToSupabase(order) {
   var row = {
     id: order.id, sana: order.sana, ismi: order.ismi, tel: order.tel,
     mashina: order.mashina, raqam: order.raqam || '', muammo: order.muammo || '',
-    xizmatlar: order.xizmatlar || [], xstr: order.xStr || '',
+    xizmatlar: order.xizmatlar || [], aktivatsiyalar: order.aktivatsiyalar || [], xstr: order.xStr || '',
     usta: order.usta||'',
     has_diag: order.hasDiag || false, diag_p: order.diagP || 0,
     diag: order.diag || '', x_total: order.xT || 0, jami: order.jami || 0,
     status: order.status, tolov: order.tolov || '',
     nak_type: order.nakType || 'full',
-    hist: order.hist || [], zapchastlar: order.zapchastlar || [], z_total: order.zT || 0, vin: order.vin || '', salon: order.salon || '', voucher: order.voucher || '', tip: order.tip || 'z1', crm_status: order.crmStatus || 'pending', crm_note: order.crmNote || '', ts: order.ts, izoh: order.izoh || '',
-    manba: order.manba || '', mijoz_holati: order.mijoz_holati || '', yili: order.yili || '',
-    filial: order.filial || '', deleted_at: order.deleted_at || null, deleted_by: order.deleted_by || null,
-    ustalar: order.ustalar || []
+    hist: order.hist || [], zapchastlar: order.zapchastlar || [], z_total: order.zT || 0, vin: order.vin || '', salon: order.salon || '', voucher: order.voucher || '', tip: order.tip || 'z1', crm_status: order.crmStatus || 'pending', crm_note: order.crmNote || '', ts: order.ts, izoh: order.izoh || ''
   };
   try {
     // UPSERT: agar mavjud bo'lsa yangilaydi, bo'lmasa qo'shadi
@@ -908,19 +659,26 @@ async function saveToSupabase(order) {
   }
 }
 
-async function updateInSupabase(order) {
+var _sbUpdateQueues = {};
+function updateInSupabase(order) {
+  var orderId = String(order.id);
+  // Snapshot the complete current order state for this save.
+  var snapshot = JSON.parse(JSON.stringify(order));
+  _sbUpdateQueues[orderId] = (_sbUpdateQueues[orderId] || Promise.resolve())
+    .catch(function(){})
+    .then(function(){ return _updateInSupabaseNow(snapshot); });
+  return _sbUpdateQueues[orderId];
+}
+async function _updateInSupabaseNow(order) {
   var row = {
     sana: order.sana, ismi: order.ismi, tel: order.tel,
     mashina: order.mashina, raqam: order.raqam || '', muammo: order.muammo || '',
     status: order.status, tolov: order.tolov || '',
     nak_type: order.nakType || 'full', jami: order.jami || 0,
-    hist: order.hist || [], xizmatlar: order.xizmatlar || [],
+    hist: order.hist || [], xizmatlar: order.xizmatlar || [], aktivatsiyalar: order.aktivatsiyalar || [],
     xstr: order.xStr || '', has_diag: order.hasDiag || false,
     diag_p: order.diagP || 0, x_total: order.xT || 0,
-    diag: order.diag || '', zapchastlar: order.zapchastlar || [], z_total: order.zT || 0, vin: order.vin || '', salon: order.salon || '', voucher: order.voucher || '', tip: order.tip || 'z1', crm_status: order.crmStatus || 'pending', crm_note: order.crmNote || '', ts: order.ts, izoh: order.izoh || '',
-    manba: order.manba || '', mijoz_holati: order.mijoz_holati || '', yili: order.yili || '',
-    filial: order.filial || '', deleted_at: order.deleted_at || null, deleted_by: order.deleted_by || null,
-    ustalar: order.ustalar || []
+    diag: order.diag || '', zapchastlar: order.zapchastlar || [], z_total: order.zT || 0, vin: order.vin || '', salon: order.salon || '', voucher: order.voucher || '', tip: order.tip || 'z1', crm_status: order.crmStatus || 'pending', crm_note: order.crmNote || '', ts: order.ts, izoh: order.izoh || ''
   };
   try {
     var res = await fetch(SB_URL + '/rest/v1/zayavkalar?id=eq.' + encodeURIComponent(order.id), {
@@ -984,7 +742,7 @@ var xizmatlar = [];
 var diagP = +(localStorage.getItem('pd') || 200000);
 var CODES = JSON.parse(localStorage.getItem('panda_codes') || '{"ad":"1111","op":"0000","rh":"0000"}');
 
-var selX = [], custX = [], custZ = [], curSt = 'Yangi', hMode = 'month';
+var selX = [], custX = [], custZ = [], custA = [], curSt = 'Yangi', hMode = 'month';
 var _zTab = 1;
 var currentRole = 'admin';
 var lockInput = '';
@@ -1014,7 +772,9 @@ function recalcO(o) {
   var zT = (o.zapchastlar||[]).reduce(function(s,z){return s+(z.price||0);},0);
   o.xT = xT;
   o.zT = zT;
-  o.jami = xT + zT + (o.hasDiag ? (o.diagP||diagP) : 0);
+  var aT = (o.aktivatsiyalar||[]).reduce(function(s,a){return s+(a.price||0);},0);
+  o.aT = aT;
+  o.jami = xT + zT + aT + (o.hasDiag ? (o.diagP||diagP) : 0);
   o.xStr = (o.xizmatlar||[]).map(function(x){return x.name;}).join(', ');
 }
 function updateDiagShow() {
@@ -1033,66 +793,113 @@ function setH(mode) {
   if (active) { active.style.background = 'var(--gd)'; active.style.color = '#fff'; }
   renderStats();
 }
+function parsePaymentDate(value) {
+  if (!value) return null;
+  var d = new Date(value);
+  if (!isNaN(d.getTime())) return d;
+  // Eski tizim sanani uz-UZ formatida, masalan 18.11.2026, saqlagan.
+  var m = String(value).match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})(?:[, ]+(.+))?/);
+  if (!m) return null;
+  var time = (m[4] || '00:00').trim();
+  var tm = time.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  return new Date(Number(m[3]), Number(m[2])-1, Number(m[1]), tm?Number(tm[1]):0, tm?Number(tm[2]):0, tm&&tm[3]?Number(tm[3]):0);
+}
+function paymentEvents(o) {
+  var hist = o.hist || [];
+  var recorded = hist.filter(function(h){ return h && h.payment && Number(h.amount) > 0; }).map(function(h){
+    return {amount:Number(h.amount), type:h.type || 'Naqd', date:h.paidAt || h.t || '', role:h.rol || ''};
+  });
+  // Eski versiyada to'lov summasi alohida yozilmagan: faqat Tolandi holati,
+  // to'lov turi va tarix vaqti saqlangan. Bunday buyurtmaga jami summani
+  // faqat tarixda aniq Tolandi hodisasi bo'lsa bir marta bog'laymiz.
+  if (!recorded.length && (o.status === 'Tolandi' || o.status === 'BekorTolandi')) {
+    var legacy = hist.filter(function(h){ return h && /^(Tolandi|BekorTolandi)\s*[-–]/.test(String(h.s || '')); });
+    if (legacy.length) {
+      var h = legacy[legacy.length-1];
+      var amount = Number(o.jami || 0);
+      if (amount > 0) recorded.push({amount:amount, type:(String(h.s).split(/[-–]/)[1] || o.tolov || 'Naqd').trim(), date:h.t || '', role:h.rol || '', legacy:true});
+    }
+  }
+  return recorded;
+}
+function paymentSum(o) {
+  return paymentEvents(o).reduce(function(sum,p){ return sum + p.amount; }, 0);
+}
+function paymentInPeriod(o, mode, now) {
+  return paymentEvents(o).filter(function(p){
+    var d = parsePaymentDate(p.date);
+    if (!d || isNaN(d.getTime())) return false;
+    if (mode === 'today') return d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth() && d.getDate()===now.getDate();
+    if (mode === 'month') return d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth();
+    return true;
+  });
+}
+
+function openKassaDetails() {
+  var now = new Date();
+  var rows = [];
+  orders.forEach(function(o) {
+    paymentInPeriod(o, hMode, now).forEach(function(p) {
+      rows.push({date:p.date, order:o.id, type:p.type || 'Naqd', amount:Number(p.amount)||0});
+    });
+  });
+  rows.sort(function(a,b){ return (parsePaymentDate(a.date)||0) - (parsePaymentDate(b.date)||0); });
+  var total = rows.reduce(function(sum,p){return sum+p.amount;},0);
+  var totalEl=document.getElementById('kassa-details-total');
+  var body=document.getElementById('kassa-details-rows');
+  var empty=document.getElementById('kassa-details-empty');
+  if(totalEl) totalEl.textContent='Jami: '+fmt(total)+' so‘m';
+  if(body) body.innerHTML=rows.map(function(p){
+    var d=parsePaymentDate(p.date);
+    var dateText=d&&!isNaN(d.getTime())?d.toLocaleDateString('uz-UZ')+(d.getHours()||d.getMinutes()?' '+d.toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'}):''):String(p.date||'—');
+    return '<tr style="border-bottom:1px solid var(--border);"><td style="padding:10px;white-space:nowrap;">'+dateText+'</td><td style="padding:10px;">#'+String(p.order)+'</td><td style="padding:10px;">'+String(p.type)+'</td><td style="padding:10px;text-align:right;font-weight:800;white-space:nowrap;">'+fmt(p.amount)+'</td></tr>';
+  }).join('');
+  if(empty) empty.style.display=rows.length?'none':'block';
+  var modal=document.getElementById('kassa-details-modal');
+  if(modal) modal.style.display='flex';
+}
+function closeKassaDetails(){var modal=document.getElementById('kassa-details-modal');if(modal)modal.style.display='none';}
+
 function renderStats() {
   var el = document.getElementById('hisobot-content');
   if (!el || el.style.display === 'none') return;
   var now = new Date();
   var filtered = orders.filter(function(o) {
-    if (hMode === 'today') {
-      var d = new Date(o.ts);
-      return d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth() && d.getDate()===now.getDate();
-    }
-    if (hMode === 'month') {
-      var d2 = new Date(o.ts);
-      return d2.getFullYear()===now.getFullYear() && d2.getMonth()===now.getMonth();
-    }
+    if (hMode === 'today') { var d = new Date(o.ts); return d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth() && d.getDate()===now.getDate(); }
+    if (hMode === 'month') { var d2 = new Date(o.ts); return d2.getFullYear()===now.getFullYear() && d2.getMonth()===now.getMonth(); }
     return true;
   });
 
-  var paid = filtered.filter(function(o){return o.status==='Tolandi'||o.status==='BekorTolandi';});
-  var total = paid.reduce(function(s,o){return s+(o.jami||0);},0);
+  // Kassa tushumi buyurtma sanasidan emas, haqiqiy to'lov sanasidan olinadi.
+  var periodPayments = [];
+  orders.forEach(function(o){ paymentInPeriod(o, hMode, now).forEach(function(p){ periodPayments.push(p); }); });
+  var total = periodPayments.reduce(function(sum,p){ return sum + p.amount; }, 0);
+  var paidOrders = orders.filter(function(o){ return paymentSum(o) >= Number(o.jami||0) && paymentSum(o)>0; });
 
   var sgrd = document.getElementById('sgrd');
   if (sgrd) sgrd.innerHTML =
     '<div class="scard"><div class="sval">'+filtered.length+'</div><div class="slbl">Jami zaявka</div></div>'+
-    '<div class="scard"><div class="sval">'+paid.length+'</div><div class="slbl">Tolangan</div></div>'+
-    '<div class="scard"><div class="sval">'+fmt(total)+'</div><div class="slbl">Daromad (som)</div></div>'+
+    '<div class="scard"><div class="sval">'+paidOrders.length+'</div><div class="slbl">To‘liq to‘langan</div></div>'+
+    '<div class="scard" onclick="openKassaDetails()" style="cursor:pointer;" title="Tushumlar ro‘yxatini ko‘rish"><div class="sval">'+fmt(total)+'</div><div class="slbl">Kassaga tushum (som) · Tafsilot uchun bosing</div></div>'+
     '<div class="scard"><div class="sval">'+orders.filter(function(o){return o.status==='Jarayonda';}).length+'</div><div class="slbl">Jarayonda</div></div>';
 
-  // Tolov turlari
   var tMap = {};
-  paid.forEach(function(o){var t=o.tolov||'Naqd';tMap[t]=(tMap[t]||0)+(o.jami||0);});
+  periodPayments.forEach(function(p){ tMap[p.type]=(tMap[p.type]||0)+p.amount; });
   var tEl = document.getElementById('tolov-stats');
-  if (tEl) tEl.innerHTML = Object.keys(tMap).map(function(k){
-    return '<div class="xstat"><span style="font-weight:700;">'+k+'</span><span class="xcnt">'+fmt(tMap[k])+' som</span></div>';
-  }).join('') || '<p style="color:var(--muted);font-size:13px;">Tolovlar yoq</p>';
+  if (tEl) tEl.innerHTML = Object.keys(tMap).map(function(k){ return '<div class="xstat"><span style="font-weight:700;">'+k+'</span><span class="xcnt">'+fmt(tMap[k])+' som</span></div>'; }).join('') || '<p style="color:var(--muted);font-size:13px;">Tanlangan davrda qayd etilgan to‘lov yo‘q</p>';
 
-  // Status grid
   var stgrd = document.getElementById('stgrd');
   if (stgrd) {
     var colors = {Yangi:'#E3F2FD:#1565C0',Diagnostika:'#F3E5F5:#6A1B9A',Kelishildi:'#FFF8E1:#E65100',Jarayonda:'#E8F5E9:#2E7D32',Yakun:'#E0F2F1:#00695C',Tolandi:'#E8F5E9:#1B5E20',Bekor:'#FFEBEE:#B71C1C',BekorTolandi:'#FCE4EC:#880E4F'};
-    stgrd.innerHTML = Object.keys(colors).map(function(k){
-      var c=colors[k].split(':');
-      var cnt=filtered.filter(function(o){return o.status===k;}).length;
-      return '<div class="stcard" style="background:'+c[0]+';border-color:'+c[1]+';"><div class="stval" style="color:'+c[1]+';">'+cnt+'</div><div class="stlbl" style="color:'+c[1]+';">'+k+'</div></div>';
-    }).join('');
+    stgrd.innerHTML = Object.keys(colors).map(function(k){ var c=colors[k].split(':'); var cnt=filtered.filter(function(o){return o.status===k;}).length; return '<div class="stcard" style="background:'+c[0]+';border-color:'+c[1]+';"><div class="stval" style="color:'+c[1]+';">'+cnt+'</div><div class="stlbl" style="color:'+c[1]+';">'+k+'</div></div>'; }).join('');
   }
-
-  // Xizmatlar statistika
   var xMap = {};
   filtered.forEach(function(o){(o.xizmatlar||[]).forEach(function(x){xMap[x.name]=(xMap[x.name]||0)+1;});});
   var sorted = Object.keys(xMap).sort(function(a,b){return xMap[b]-xMap[a];}).slice(0,8);
   var xEl = document.getElementById('xstats');
-  if (xEl) xEl.innerHTML = sorted.length ? sorted.map(function(k){
-    return '<div class="xstat"><span style="font-weight:700;font-size:13px;">'+k+'</span><span class="xcnt">'+xMap[k]+' ta</span></div>';
-  }).join('') : '<p style="color:var(--muted);font-size:13px;">Xizmatlar yoq</p>';
-
-  // Excel tugmasi
-  var exBtn = document.getElementById('excel-export-btn');
-  var exBtn2 = document.getElementById('excel-export-btn2');
-  var showEx = (currentRole==='rahbar');
-  if (exBtn) exBtn.style.display = showEx ? 'inline-block' : 'none';
-  if (exBtn2) exBtn2.style.display = showEx ? 'inline-block' : 'none';
+  if (xEl) xEl.innerHTML = sorted.length ? sorted.map(function(k){return '<div class="xstat"><span style="font-weight:700;font-size:13px;">'+k+'</span><span class="xcnt">'+xMap[k]+' ta</span></div>';}).join('') : '<p style="color:var(--muted);font-size:13px;">Xizmatlar yoq</p>';
+  var exBtn = document.getElementById('excel-export-btn'); var exBtn2 = document.getElementById('excel-export-btn2'); var showEx = (currentRole==='rahbar');
+  if (exBtn) exBtn.style.display = showEx ? 'inline-block' : 'none'; if (exBtn2) exBtn2.style.display = showEx ? 'inline-block' : 'none';
 }
 
 function csvDownload(rows, filename) {
@@ -1169,7 +976,7 @@ function doKunlik(filtered, fv, tv) {
     if(!dayMap[k]) dayMap[k]=[];
     dayMap[k].push(o);
   });
-  var rows=[['Sana','Buyurtmalar soni',"To'langan buyurtmalar",'Jami summa (Tolandi)','Usta haqqi (Tolandi)','Zapchastlar (Tolandi)','Jami summa (barcha status)']];
+  var rows=[['Sana','Buyurtmalar soni',"To'langan buyurtmalar",'Jami summa (Tolandi)','Usta haqqi (Tolandi)','Zapchastlar (Tolandi)','Aktivatsiya (Tolandi)','Jami summa (barcha status)']];
   var cur=new Date(fv), end=new Date(tv);
   while(cur<=end) {
     var k=cur.toISOString().slice(0,10);
@@ -1179,6 +986,7 @@ function doKunlik(filtered, fv, tv) {
       paid.reduce(function(s,o){return s+(o.jami||0);},0),
       paid.reduce(function(s,o){return s+(o.xT||0);},0),
       paid.reduce(function(s,o){return s+(o.zT||0);},0),
+      paid.reduce(function(s,o){return s+((o.aktivatsiyalar||[]).reduce(function(a,x){return a+(x.price||0);},0));},0),
       day.reduce(function(s,o){return s+(o.jami||0);},0)
     ]);
     cur.setDate(cur.getDate()+1);
@@ -1188,6 +996,7 @@ function doKunlik(filtered, fv, tv) {
     tp.reduce(function(s,o){return s+(o.jami||0);},0),
     tp.reduce(function(s,o){return s+(o.xT||0);},0),
     tp.reduce(function(s,o){return s+(o.zT||0);},0),
+    tp.reduce(function(s,o){return s+((o.aktivatsiyalar||[]).reduce(function(a,x){return a+(x.price||0);},0));},0),
     filtered.reduce(function(s,o){return s+(o.jami||0);},0)
   ]);
   csvDownload(rows,'panda-kunlik-'+fv+'_'+tv+'.csv');
@@ -1202,7 +1011,7 @@ function doOylik(filtered) {
     mMap[k].push(o);
   });
   var months=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
-  var rows=[['Oy','Buyurtmalar soni',"To'langan",'Jami (Tolandi)','Usta haqqi (Tolandi)','Zapchastlar (Tolandi)','Jami (barcha)']];
+  var rows=[['Oy','Buyurtmalar soni',"To'langan",'Jami (Tolandi)','Usta haqqi (Tolandi)','Zapchastlar (Tolandi)','Aktivatsiya (Tolandi)','Jami (barcha)']];
   Object.keys(mMap).sort().forEach(function(k){
     var mo=mMap[k];
     var p=mo.filter(function(o){return o.status==='Tolandi'||o.status==='BekorTolandi';});
@@ -1211,6 +1020,7 @@ function doOylik(filtered) {
       p.reduce(function(s,o){return s+(o.jami||0);},0),
       p.reduce(function(s,o){return s+(o.xT||0);},0),
       p.reduce(function(s,o){return s+(o.zT||0);},0),
+      p.reduce(function(s,o){return s+((o.aktivatsiyalar||[]).reduce(function(a,x){return a+(x.price||0);},0));},0),
       mo.reduce(function(s,o){return s+(o.jami||0);},0)
     ]);
   });
@@ -1219,23 +1029,25 @@ function doOylik(filtered) {
     tp.reduce(function(s,o){return s+(o.jami||0);},0),
     tp.reduce(function(s,o){return s+(o.xT||0);},0),
     tp.reduce(function(s,o){return s+(o.zT||0);},0),
+    tp.reduce(function(s,o){return s+((o.aktivatsiyalar||[]).reduce(function(a,x){return a+(x.price||0);},0));},0),
     filtered.reduce(function(s,o){return s+(o.jami||0);},0)
   ]);
   csvDownload(rows,'panda-oylik-'+new Date().getFullYear()+'.csv');
   toast('✅ Oylik hisobot yuklandi!');
 }
 function doJami(filtered, fv, tv) {
-  var rows=[['№','Sana','Zaявka ID','Ismi','Telefon','Mashina','Raqam','Usta haqqi','Zapchastlar','Jami','Status','Tolov']];
+  var rows=[['№','Sana','Zaявka ID','Ismi','Telefon','Mashina','Raqam','Usta haqqi','Zapchastlar','Aktivatsiya','Jami','Status','Tolov']];
   filtered.forEach(function(o,i){
     rows.push([i+1, fmtDate(parseODate(o)), o.id,
       o.ismi||'', o.tel||'', o.mashina||'', o.raqam||'',
-      o.xT||0, o.zT||0, o.jami||0, o.status, o.tolov||''
+      o.xT||0, o.zT||0, (o.aktivatsiyalar||[]).reduce(function(a,x){return a+(x.price||0);},0), o.jami||0, o.status, o.tolov||''
     ]);
   });
   var tp=filtered.filter(function(o){return o.status==='Tolandi'||o.status==='BekorTolandi';});
   rows.push(['','','','','','','JAMI:',
     tp.reduce(function(s,o){return s+(o.xT||0);},0),
     tp.reduce(function(s,o){return s+(o.zT||0);},0),
+    tp.reduce(function(s,o){return s+((o.aktivatsiyalar||[]).reduce(function(a,x){return a+(x.price||0);},0));},0),
     tp.reduce(function(s,o){return s+(o.jami||0);},0),'',''
   ]);
   csvDownload(rows,'panda-jami-'+fv+'_'+tv+'.csv');
@@ -1248,7 +1060,7 @@ function exportExcel2() {
   // Faqat Zaявka 2 (avtosalon/voucher)
   var z2 = orders.filter(function(o){ return o.tip === 'z2'; });
   if (!z2.length) { toast('Zaявка 2 yoq!'); return; }
-  var rows = [['№','Sana','Zaявka ID','VIN Code','Ismi','Mashina','Usta haqqi','Zapchastlar','Jami','Status','Tolov','Avtosalon','Voucher']];
+  var rows = [['№','Sana','Zaявka ID','VIN Code','Ismi','Mashina','Usta haqqi','Zapchastlar','Aktivatsiya','Jami','Status','Tolov','Avtosalon','Voucher']];
   z2.forEach(function(o, i){
     var xT = (o.xizmatlar||[]).reduce(function(s,x){return s+(x.price||0);},0);
     var zT = (o.zapchastlar||[]).reduce(function(s,z){return s+(z.price||0);},0);
@@ -1329,24 +1141,30 @@ function openNak(o) {
   var zArr = isDiag?[]:(o.zapchastlar||[]);
   var rows = xArr.map(function(x,i){
     return '<tr><td style="padding:2mm 3mm;text-align:center;color:#999;border-bottom:1px solid #f0f0f0">'+(i+1)+'</td>'
-      +'<td style="padding:2mm 3mm;font-size:9pt;font-weight:700;border-bottom:1px solid #f0f0f0">🔧 '+x.name+'</td>'
+      +'<td style="padding:2mm 3mm;font-size:9pt;font-weight:700;border-bottom:1px solid #f0f0f0">🔧 '+x.name+(x.usta?'<small style="display:block;font-size:7.5pt;color:#666;font-weight:600;margin-top:1mm;">Usta: '+x.usta+'</small>':'<small style="display:block;font-size:7.5pt;color:#999;font-weight:600;margin-top:1mm;">Usta: ko‘rsatilmagan</small>')+'</td>'
       +'<td style="padding:2mm 3mm;font-size:9pt;text-align:right;font-family:monospace;border-bottom:1px solid #f0f0f0">'+fmt(x.price)+' som</td></tr>';
+  }).join('');
+  // Aktivatsiya rows - xizmat va zapchastdan alohida
+  var aArr = isDiag?[]:(o.aktivatsiyalar||[]);
+  rows += aArr.map(function(a,i){
+    return '<tr style="background:#F3E5F5"><td style="padding:2mm 3mm;text-align:center;color:#6A1B9A;border-bottom:1px solid #D7CCFF">'+(xArr.length+i+1)+'</td>'
+      +'<td style="padding:2mm 3mm;font-size:9pt;font-weight:700;color:#6A1B9A;border-bottom:1px solid #D7CCFF">💻 '+a.name+'</td>'
+      +'<td style="padding:2mm 3mm;font-size:9pt;text-align:right;font-family:monospace;color:#6A1B9A;border-bottom:1px solid #D7CCFF">'+fmt(a.price)+' som</td></tr>';
   }).join('');
   // Zapchastlar rows
   rows += zArr.map(function(z,i){
-    return '<tr style="background:#FFF3E0"><td style="padding:2mm 3mm;text-align:center;color:#E65100;border-bottom:1px solid #FFE0B2">'+(xArr.length+i+1)+'</td>'
+    return '<tr style="background:#FFF3E0"><td style="padding:2mm 3mm;text-align:center;color:#E65100;border-bottom:1px solid #FFE0B2">'+(xArr.length+aArr.length+i+1)+'</td>'
       +'<td style="padding:2mm 3mm;font-size:9pt;font-weight:700;color:#E65100;border-bottom:1px solid #FFE0B2">⚙️ '+z.name+'</td>'
       +'<td style="padding:2mm 3mm;font-size:9pt;text-align:right;font-family:monospace;color:#E65100;border-bottom:1px solid #FFE0B2">'+fmt(z.price)+' som</td></tr>';
   }).join('');
   if(o.hasDiag||isDiag){
-    rows+='<tr style="background:#F3E5F5"><td style="padding:2mm 3mm;text-align:center;color:#6A1B9A">'+(xArr.length+zArr.length+1)+'</td>'
+    rows+='<tr style="background:#F3E5F5"><td style="padding:2mm 3mm;text-align:center;color:#6A1B9A">'+(xArr.length+aArr.length+zArr.length+1)+'</td>'
       +'<td style="padding:2mm 3mm;font-size:9pt;font-weight:700;color:#6A1B9A">🔍 Diagnostika</td>'
       +'<td style="padding:2mm 3mm;font-size:9pt;text-align:right;font-family:monospace;color:#6A1B9A">'+fmt(o.diagP)+' som</td></tr>';
   }
   var tl = o.tolov?'<p style="text-align:right;padding:1mm 5mm;font-size:9pt;color:#666;margin:0">Tolov: '+o.tolov+'</p>':'';
   var mh = o.muammo?'<div style="padding:2mm 3mm"><span style="background:#FFB800;color:#1a1a1a;font-size:8pt;font-weight:800;padding:1mm 2.5mm;border-radius:20px">'+o.muammo+'</span></div>':'';
   var rh = o.raqam?'<div style="padding:2mm 3mm;border-bottom:1px solid #f5f5f5"><p style="font-size:7pt;color:#999;margin:0">Raqam</p><p style="font-size:9pt;font-weight:800;margin:0">'+o.raqam+'</p></div>':'';
-  var un = o.usta?'<p style="font-size:9pt;font-weight:800;margin:0 0 3mm 0">'+o.usta+'</p>':'<p style="margin:0 0 5mm 0">&nbsp;</p>';
   var html = ''
     +'<div style="display:flex;overflow:hidden">'
       +'<div style="background:#1a1a1a;width:44mm;display:flex;align-items:center;justify-content:center;padding:5mm;flex-shrink:0;clip-path:polygon(0 0,100% 0,85% 100%,0 100%)">'
@@ -1400,12 +1218,6 @@ function openNak(o) {
     +tl
     +'<div style="padding:3mm 5mm 2mm;display:flex;align-items:flex-end;gap:4mm;border-top:1px dashed #ddd;margin:0 5mm">'
       +'<div style="flex:1">'
-        +'<p style="font-size:8pt;font-weight:900;text-transform:uppercase;margin:0 0 1mm 0">Usta imzosi</p>'
-        +un
-        +'<div style="border-top:1.5px solid #ccc"></div>'
-        +'<p style="font-size:7pt;color:#bbb;text-align:center;margin:1mm 0 0 0">(imzo)</p>'
-      +'</div>'
-      +'<div style="flex:1">'
         +'<p style="font-size:8pt;font-weight:900;text-transform:uppercase;margin:0 0 1mm 0">Mijoz imzosi</p>'
         +'<p style="font-size:9pt;font-weight:800;color:#1a1a1a;margin:0 0 3mm 0">'+o.ismi+'</p>'
         +'<div style="border-top:1.5px solid #ccc"></div>'
@@ -1421,8 +1233,8 @@ function openNak(o) {
         +'</svg>'
       +'</div>'
     +'</div>'
-    +(o.izoh?('<div style="margin:2mm 5mm;padding:3mm 4mm;background:#f9f9f9;border-radius:8px;border-left:4px solid #FFB800"><p style="font-size:7pt;color:#999;font-weight:800;text-transform:uppercase;margin:0 0 1mm 0">Izoh</p><p style="font-size:9pt;font-weight:700;color:#1a1a1a;margin:0">'+o.izoh+'</p></div>'):'')+
-    +'<div style="margin:2mm 5mm;padding:3mm 4mm;border:2px solid #FFB800;border-radius:8px;background:#FFFDE7">'
+    +(o.izoh?('<div style="margin:2mm 5mm;padding:3mm 4px;background:#f9f9f9;border-radius:8px;border-left:4px solid #FFB800"><p style="font-size:7pt;color:#999;font-weight:800;text-transform:uppercase;margin:0 0 1mm 0">Izoh</p><p style="font-size:9pt;font-weight:700;color:#1a1a1a;margin:0">'+o.izoh+'</p></div>'):'')+
+    '<div style="margin:2mm 5mm;padding:3mm 4mm;border:2px solid #FFB800;border-radius:8px;background:#FFFDE7">'
       +'<p style="font-size:9.5pt;font-weight:900;color:#1a1a1a;text-align:center;margin:0 0 2mm 0">&#9989; BAJARILGAN XIZMATLAR UCHUN KAFOLAT BERILADI</p>'
       +'<p style="font-size:7pt;color:#666;text-align:center;line-height:1.5;margin:0">&#9888; Eslatma: Zapchastlar uchun va tabiiy ofatlar natijasida yuzaga kelgan nosozliklar uchun servis javobgar emas.</p>'
     +'</div>'
@@ -1517,6 +1329,21 @@ function addZapchast(btn) {
   toast('⚙️ Zapchast qoshildi!');
   openDet(id);
 }
+function saveServiceUsta(id,xi,value) {
+  var o=orders.find(function(x){return String(x.id)===String(id);}); if(!o||!o.xizmatlar||!o.xizmatlar[xi])return;
+  o.xizmatlar[xi].usta=(value||'').trim(); save(); updateInSupabase(o);
+}
+function addActivationDetail(btn) {
+  var id=btn.dataset.oid, o=orders.find(function(x){return String(x.id)===String(id);}); if(!o)return;
+  var name=(document.getElementById('det-an').value||'').trim(), price=+(document.getElementById('det-ap').value)||0;
+  if(!name){toast('Aktivatsiya nomini kiriting!');return;}
+  if(price<=0){toast('Aktivatsiya narxini kiriting!');return;}
+  if(!o.aktivatsiyalar)o.aktivatsiyalar=[];
+  o.aktivatsiyalar.push({name:name,price:price});
+  recalcO(o); save(); updateInSupabase(o); openDet(id);
+}
+function removeA(btn) { var id=btn.dataset.oid, ai=+btn.dataset.ai, o=orders.find(function(x){return String(x.id)===String(id);}); if(!o||!o.aktivatsiyalar)return; o.aktivatsiyalar.splice(ai,1); recalcO(o); save(); updateInSupabase(o); openDet(id); }
+
 function removeZ(btn) {
   var id = btn.dataset.oid;
   var zi = +btn.dataset.zi;
@@ -1527,6 +1354,164 @@ function removeZ(btn) {
   save();
   updateInSupabase(o);
   openDet(id);
+}
+
+// ═══ CRM ═══
+var crmFilterMode = 'all';
+var etirozTargetKey = null;
+
+function crmLogout() {
+  document.getElementById('crm-ov').style.display = 'none';
+  currentRole = 'admin';
+  lockRole = 'admin';
+  lockInput = '';
+  updateLockDots();
+  document.getElementById('lock-err').textContent = '';
+  ['admin','operator','rahbar','crm'].forEach(function(x) {
+    var el = document.getElementById('lr-'+x);
+    if (el) el.classList.remove('active');
+  });
+  var ab = document.getElementById('lr-admin');
+  if (ab) ab.classList.add('active');
+  document.getElementById('lock').classList.add('on');
+}
+
+function crmFilter(mode) {
+  crmFilterMode = mode;
+  ['all','pending','rozi','etiroz'].forEach(function(m) {
+    var btn = document.getElementById('cf-'+m);
+    if (!btn) return;
+    if (m === mode) { btn.style.background='#E65100'; btn.style.color='#fff'; btn.style.borderColor='#E65100'; }
+    else { btn.style.background='var(--bg)'; btn.style.color='var(--muted)'; btn.style.borderColor='var(--border)'; }
+  });
+  renderCRM();
+}
+
+function getMijozlar() {
+  var map = {};
+  orders.forEach(function(o) {
+    var key = (o.tel || o.vin || o.id).trim();
+    if (!map[key]) {
+      map[key] = { ismi: o.ismi||o.vin||'—', tel: o.tel||'', vin: o.vin||'', zaявkalar: [], crmStatus: 'pending', crmNote: '', lastTs: 0 };
+    }
+    map[key].zaявkalar.push(o);
+    if (o.ts > map[key].lastTs) {
+      map[key].lastTs = o.ts;
+      map[key].lastSana = o.sana;
+      map[key].lastStatus = o.status;
+      map[key].crmStatus = o.crmStatus || map[key].crmStatus || 'pending';
+      map[key].crmNote = o.crmNote || map[key].crmNote || '';
+    }
+  });
+  return Object.values(map);
+}
+
+function renderCRM() {
+  var q = (document.getElementById('crm-search') ? document.getElementById('crm-search').value||'' : '').toLowerCase();
+  var mijozlar = getMijozlar();
+  var total = mijozlar.length;
+  var rozi = mijozlar.filter(function(m){return m.crmStatus==='rozi';}).length;
+  var etiroz = mijozlar.filter(function(m){return m.crmStatus==='etiroz';}).length;
+  var pending = mijozlar.filter(function(m){return m.crmStatus==='pending';}).length;
+
+  var statsEl = document.getElementById('crm-stats');
+  if (statsEl) statsEl.innerHTML =
+    crmStat('👥','Jami',total,'#fff','rgba(255,255,255,.2)') +
+    crmStat('⏳','Kutilmoqda',pending,'#FFF9C4','rgba(255,235,59,.3)') +
+    crmStat('✅','Rozi',rozi,'#C8E6C9','rgba(76,175,80,.3)') +
+    crmStat('❌','Etiroz',etiroz,'#FFCDD2','rgba(244,67,54,.3)');
+
+  var filtered = mijozlar.filter(function(m) {
+    var mq = !q || (m.ismi||'').toLowerCase().indexOf(q)>-1 || (m.tel||'').indexOf(q)>-1 || (m.vin||'').toLowerCase().indexOf(q)>-1;
+    var mf = crmFilterMode==='all' || m.crmStatus===crmFilterMode;
+    return mq && mf;
+  });
+
+  var listEl = document.getElementById('crm-list');
+  if (!listEl) return;
+  listEl.innerHTML = '';
+
+  if (!filtered.length) {
+    listEl.innerHTML = '<div style="text-align:center;padding:40px;color:var(--muted);font-weight:700;">Mijoz topilmadi</div>';
+    return;
+  }
+
+  filtered.forEach(function(m) {
+    var sc = m.crmStatus==='rozi'?'#2E7D32':m.crmStatus==='etiroz'?'#c62828':'#E65100';
+    var sb = m.crmStatus==='rozi'?'#E8F5E9':m.crmStatus==='etiroz'?'#FFEBEE':'#FFF3E0';
+    var si = m.crmStatus==='rozi'?'✅ Rozi':m.crmStatus==='etiroz'?'❌ Etiroz':'⏳ Kutilmoqda';
+    var tot = m.zaявkalar.reduce(function(s,o){return s+(o.jami||0);},0);
+    var key = m.tel||m.vin||'';
+    var ra = m.crmStatus==='rozi', ea = m.crmStatus==='etiroz';
+
+    var card = document.createElement('div');
+    card.style.cssText = 'background:var(--bg);border:2px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;';
+    card.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">' +
+        '<div>' +
+          '<div style="font-size:15px;font-weight:900;">'+(m.ismi||'—')+'</div>' +
+          (m.tel?'<div style="font-size:12px;color:var(--muted);margin-top:2px;">📞 '+m.tel+'</div>':'') +
+          (m.vin?'<div style="font-size:11px;color:#E65100;font-family:monospace;margin-top:2px;">VIN: '+m.vin+'</div>':'') +
+        '</div>' +
+        '<span style="background:'+sb+';color:'+sc+';font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px;">'+si+'</span>' +
+      '</div>' +
+      '<div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">' +
+        '<span style="background:var(--gl);color:var(--gd);font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px;">📋 '+m.zaявkalar.length+' ta</span>' +
+        '<span style="background:#E3F2FD;color:#1565C0;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px;">💰 '+fmt(tot)+' som</span>' +
+        '<span style="font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--border);">🕐 '+(m.lastSana||'—')+'</span>' +
+      '</div>' +
+      (m.crmNote?'<div style="background:#FFF3E0;border-left:3px solid #E65100;padding:8px 10px;border-radius:6px;font-size:12px;color:#E65100;margin-bottom:10px;">💬 '+m.crmNote+'</div>':'') +
+      '<div style="display:flex;gap:6px;">' +
+        '<button class="cb-r" style="flex:1;padding:9px;border-radius:10px;border:2px solid '+(ra?'#2E7D32':'var(--border)')+';background:'+(ra?'#E8F5E9':'var(--bg)')+';color:'+(ra?'#2E7D32':'var(--muted)')+';font-family:Nunito,sans-serif;font-size:12px;font-weight:800;cursor:pointer;">✅ Rozi</button>' +
+        '<button class="cb-e" style="flex:1;padding:9px;border-radius:10px;border:2px solid '+(ea?'#c62828':'var(--border)')+';background:'+(ea?'#FFEBEE':'var(--bg)')+';color:'+(ea?'#c62828':'var(--muted)')+';font-family:Nunito,sans-serif;font-size:12px;font-weight:800;cursor:pointer;">❌ Etiroz</button>' +
+        '<button class="cb-p" style="padding:9px 12px;border-radius:10px;border:2px solid var(--border);background:var(--bg);color:var(--muted);font-family:Nunito,sans-serif;font-size:12px;font-weight:800;cursor:pointer;">⏳</button>' +
+      '</div>';
+
+    card.querySelector('.cb-r').addEventListener('click', (function(k){return function(){setCRMStatus(k,'rozi');};})(key));
+    card.querySelector('.cb-e').addEventListener('click', (function(k){return function(){openEtiroz(k);};})(key));
+    card.querySelector('.cb-p').addEventListener('click', (function(k){return function(){setCRMStatus(k,'pending');};})(key));
+    listEl.appendChild(card);
+  });
+}
+
+function crmStat(icon,label,val,color,bg) {
+  return '<div style="background:'+bg+';border-radius:10px;padding:8px;text-align:center;">'+
+    '<div style="font-size:18px;">'+icon+'</div>'+
+    '<div style="font-size:16px;font-weight:900;color:'+color+';">'+val+'</div>'+
+    '<div style="font-size:9px;color:'+color+';opacity:.8;font-weight:700;">'+label+'</div>'+
+  '</div>';
+}
+
+function setCRMStatus(key, status, note) {
+  orders.forEach(function(o) {
+    if ((o.tel||o.vin||'').trim() === key) {
+      o.crmStatus = status;
+      if (note !== undefined) o.crmNote = note;
+      updateInSupabase(o);
+    }
+  });
+  save();
+  renderCRM();
+  toast(status==='rozi'?'✅ Rozi!':status==='etiroz'?'❌ Etiroz saqlandi!':'⏳ Kutilmoqda');
+}
+
+function openEtiroz(key) {
+  etirozTargetKey = key;
+  var found = orders.find(function(o){return (o.tel||o.vin||'').trim()===key;});
+  document.getElementById('etiroz-text').value = found ? (found.crmNote||'') : '';
+  document.getElementById('etiroz-modal').style.display = 'flex';
+}
+
+function closeEtiroz() {
+  document.getElementById('etiroz-modal').style.display = 'none';
+  etirozTargetKey = null;
+}
+
+function saveEtiroz() {
+  var note = document.getElementById('etiroz-text').value.trim();
+  if (!note) { toast('Etiroz sababini yozing!'); return; }
+  setCRMStatus(etirozTargetKey, 'etiroz', note);
+  closeEtiroz();
 }
 
 function getNextVoucher() {
@@ -1586,7 +1571,7 @@ function selectRole(r) {
   lockInput = '';
   updateLockDots();
   document.getElementById('lock-err').textContent = '';
-  ['admin','operator','rahbar'].forEach(function(x) {
+  ['admin','operator','rahbar','crm'].forEach(function(x) {
     var el = document.getElementById('lr-'+x);
     if (el) el.classList.remove('active');
   });
@@ -1595,10 +1580,10 @@ function selectRole(r) {
 }
 
 function lockPress(n) {
-  if (lockInput.length >= 6) return;
+  if (lockInput.length >= 4) return;
   lockInput += n;
   updateLockDots();
-  if (lockInput.length === 6) {
+  if (lockInput.length === 4) {
     setTimeout(checkLock, 200);
   }
 }
@@ -1609,15 +1594,14 @@ function lockDel() {
 }
 
 function updateLockDots() {
-  for (var i = 0; i < 6; i++) {
+  for (var i = 0; i < 4; i++) {
     var d = document.getElementById('ld' + i);
-    if (!d) continue;
     if (i < lockInput.length) d.classList.add('on');
     else d.classList.remove('on');
   }
 }
 
-function getCodes() { return {ad:'112233',op:'223344',rh:'334455'}; }
+function getCodes() { return {ad:'1234',op:'0987',rh:'4044',crm:'5555'}; }
 
 function checkLock() {
   var codes = getCodes();
@@ -1627,6 +1611,8 @@ function checkLock() {
     unlock('operator');
   } else if (lockRole === 'rahbar' && lockInput === codes.rh) {
     unlock('rahbar');
+  } else if (lockRole === 'crm' && lockInput === (codes.crm || '5555')) {
+    unlock('crm');
   } else {
     document.getElementById('lock-err').textContent = 'Kod notogri! Qaytadan tering.';
     lockInput = '';
@@ -1640,32 +1626,16 @@ function unlock(role) {
   updateLockDots();
   document.getElementById('lock').classList.remove('on');
 
-  var oldHdr = document.querySelector('.hdr');
-  var oldNav = document.querySelector('.nav');
-  var adminApp = document.getElementById('admin-app');
-
-  if (role === 'admin') {
-    // Yangi Admin interfeysi ko'rsatiladi, eski mobil UI yashiriladi
-    if (oldHdr) oldHdr.style.display = 'none';
-    if (oldNav) oldNav.style.display = 'none';
-    document.querySelectorAll('.pg').forEach(function(p){ p.style.display = 'none'; });
-    if (adminApp) adminApp.style.display = 'block';
-    var admLogoImg = document.querySelector('.adm-logo-img');
-    if (admLogoImg) admLogoImg.src = LOGO_SRC;
-    renderAdminStats();
-    renderAdminTable();
-    setTimeout(function() { loadFromSupabase(); renderAdminStats(); renderAdminTable(); }, 500);
+  if (role === 'crm') {
+    document.getElementById('crm-ov').style.display = 'block';
+    setTimeout(function() { loadFromSupabase(); renderCRM(); }, 500);
     return;
   }
-
-  // Boshqa rollar uchun eski UI qaytariladi
-  if (oldHdr) oldHdr.style.display = '';
-  if (oldNav) oldNav.style.display = '';
-  document.querySelectorAll('.pg').forEach(function(p){ p.style.display = ''; });
-  if (adminApp) adminApp.style.display = 'none';
-
   var roleBadge = document.getElementById('rol-show');
-  if (role === 'operator') {
+  if (role === 'admin') {
+    roleBadge.textContent = '👩 Admin ▾';
+    roleBadge.className = 'rol-badge rol-admin';
+  } else if (role === 'operator') {
     roleBadge.textContent = '🔧 Operator ▾';
     roleBadge.className = 'rol-badge rol-operator';
   } else {
@@ -1751,12 +1721,28 @@ function renderC() {
 function calcT() {
   var xT = selX.reduce(function(s,i){return s+xizmatlar[i].price;},0) + custX.reduce(function(s,x){return s+(x.price||0);},0);
   var zT = custZ.reduce(function(s,z){return s+(z.price||0);},0);
-  var t = xT + zT;
+  var aT = custA.reduce(function(s,a){return s+(a.price||0);},0);
+  var t = xT + zT + aT;
   var c = selX.length + custX.filter(function(x){return x.name;}).length;
+  var ac = custA.filter(function(a){return a.name;}).length;
   var tvEl = document.getElementById('tv');
   var xcEl = document.getElementById('xcnt');
   if (tvEl) tvEl.textContent = fmt(t) + ' som';
-  if (xcEl) xcEl.textContent = c + ' ta xizmat' + (custZ.length ? ', ' + custZ.length + ' zapchast' : '');
+  if (xcEl) xcEl.textContent = c + ' ta xizmat' + (custZ.length ? ', ' + custZ.length + ' zapchast' : '') + (ac ? ', ' + ac + ' aktivatsiya' : '');
+}
+
+function addA() {
+  custA.push({name:'',price:0});
+  renderA();
+}
+function renderA() {
+  var el=document.getElementById('alist'); if(!el)return;
+  el.innerHTML=custA.map(function(a,i){
+    return '<div class="crow" style="border-color:#D7CCFF;flex-wrap:wrap;">'+
+      '<input placeholder="Aktivatsiya nomi" value="'+(a.name||'')+'" oninput="custA['+i+'].name=this.value;calcT()" style="flex:1;min-width:130px;">'+
+      '<input type="number" placeholder="Narxi" value="'+(a.price||'')+'" oninput="custA['+i+'].price=+this.value||0;calcT()" class="pi">'+
+      '<button class="rmv" onclick="custA.splice('+i+',1);renderA()">×</button></div>';
+  }).join(''); calcT();
 }
 
 function addZ() {
@@ -1800,7 +1786,7 @@ function submitO() {
   var status = v('f-st');
   var isOp = currentRole === 'operator' || currentRole === 'rahbar';
   var isZ2 = window._zTab === 2;
-  var ismi, tel, mashina, raqam, muammo, usta, vin='', salon='', voucher='';
+  var ismi, tel, mashina, raqam, muammo, vin='', salon='', voucher='';
 
   if (isZ2) {
     // Zaявka 2 - VIN majburiy
@@ -1811,23 +1797,24 @@ function submitO() {
     mashina = document.getElementById('f2-mashina') ? document.getElementById('f2-mashina').value.trim() : '';
     raqam = document.getElementById('f2-raqam') ? document.getElementById('f2-raqam').value.trim().toUpperCase() : '';
     muammo = document.getElementById('f2-muammo') ? document.getElementById('f2-muammo').value.trim() : '';
-    usta = document.getElementById('f2-usta') ? document.getElementById('f2-usta').value.trim() : '';
     salon = document.getElementById('f2-salon') ? document.getElementById('f2-salon').value.trim() : '';
     voucher = document.getElementById('f2-voucher') ? document.getElementById('f2-voucher').value.trim() : '';
     if (!salon) { toast('Avtosalon nomi kiritilsin!'); return; }
     if (!voucher) voucher = getNextVoucher();
   } else {
     ismi = v('f-ismi'); tel = v('f-tel'); mashina = v('f-mashina');
-    raqam = v('f-raqam').toUpperCase(); muammo = v('f-muammo'); usta = v('f-usta');
+    raqam = v('f-raqam').toUpperCase(); muammo = v('f-muammo');
     voucher = document.getElementById('f-voucher') ? document.getElementById('f-voucher').value.trim() : '';
     if (!ismi || !tel || !mashina) { toast('Ismi, telefon va mashina toldirilsin!'); return; }
   }
 
-  var allX = isOp ? selX.map(function(i){return {name:xizmatlar[i].name,price:xizmatlar[i].price};}).concat(custX.filter(function(x){return x.name;}).map(function(x){return {name:x.name,price:x.price||0};})) : [];
+  var allX = isOp ? selX.map(function(i){return {name:xizmatlar[i].name,price:xizmatlar[i].price,usta:''};}).concat(custX.filter(function(x){return x.name;}).map(function(x){return {name:x.name,price:x.price||0,usta:x.usta||''};})) : [];
   var allZ = custZ.filter(function(z){return z.name;}).map(function(z){return {name:z.name,price:z.price||0};});
+  var allA = custA.filter(function(a){return a.name;}).map(function(a){return {name:a.name,price:a.price||0};});
 
   var xT = allX.reduce(function(s,x){return s+x.price;},0);
   var zT = allZ.reduce(function(s,z){return s+z.price;},0);
+  var aT = allA.reduce(function(s,a){return s+a.price;},0);
   var hasDiag = ['Diagnostika','Kelishildi','Jarayonda','Yakun','Tolandi','BekorTolandi'].indexOf(status) > -1;
   var order = {
     id: (isZ2 ? 'VIN-' : 'EV-') + String(getNextId()).padStart(4,'0'),
@@ -1836,16 +1823,16 @@ function submitO() {
     ismi: ismi||'', tel: tel||'', mashina: mashina||'', raqam: raqam||'', muammo: muammo||'',
     vin: vin, salon: salon, voucher: voucher,
     xizmatlar: allX, xStr: allX.map(function(x){return x.name;}).join(', '),
-    zapchastlar: allZ, zT: zT,
-    usta: usta||'',
+    zapchastlar: allZ, zT: zT, aktivatsiyalar: allA, aT: aT,
     hasDiag: hasDiag, diagP: hasDiag ? diagP : 0,
-    xT: xT, jami: xT + zT + (hasDiag ? diagP : 0),
+    xT: xT, jami: xT + zT + aT + (hasDiag ? diagP : 0),
     status: status, tolov: '', nakType: 'full',
     ts: Date.now(),
     hist: [{s: status, t: new Date().toLocaleString('uz-UZ'), rol: currentRole}]
   };
 
   orders.unshift(order);
+  custA=[]; custX=[]; custZ=[]; selX=[];
   save();
 
   var btn = document.getElementById('sbtn');
@@ -1930,6 +1917,8 @@ function openDet(id) {
     var diagRow = '';
     diagRow = '';
 
+    // Har bir xizmat uchun alohida usta maydoni quyida ko‘rsatiladi.
+
     // Xizmatlar grid
     var chips = xizmatlar.map(function(x, i) {
       var already = (o.xizmatlar||[]).some(function(ox){return ox.name===x.name;});
@@ -1943,8 +1932,9 @@ function openDet(id) {
       '<div style="margin-top:10px;margin-bottom:6px;font-size:11px;font-weight:900;color:var(--muted);text-transform:uppercase;">Tanlangan xizmatlar</div>' +
       (o.xizmatlar||[]).map(function(x, xi) {
         return '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);">' +
-          '<span style="font-size:13px;font-weight:700;">'+x.name+'</span>' +
-          '<div style="display:flex;align-items:center;gap:8px;">' +
+          '<div style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;"><span style="font-size:13px;font-weight:700;">'+x.name+'</span>' +
+          '<input value="'+(x.usta||'')+'" placeholder="Usta ismi" onchange="saveServiceUsta(\''+id+'\','+xi+',this.value)" style="max-width:180px;padding:5px 8px;font-size:11px;border:1px solid var(--border);border-radius:7px;"></div>' +
+          '<div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">' +
             '<span style="font-family:monospace;font-size:13px;color:var(--gd);">'+fmt(x.price)+'</span>' +
             '<button data-oid="'+id+'" data-xi="'+xi+'" onclick="removeX(this)" style="background:#ffebee;border:none;color:var(--red);width:24px;height:24px;border-radius:6px;cursor:pointer;font-size:16px;font-weight:900;line-height:1;">x</button>' +
           '</div>' +
@@ -1963,6 +1953,12 @@ function openDet(id) {
       '<input id="det-cx-p" type="number" placeholder="Narx" style="width:95px;padding:9px 12px;border:2px solid var(--border);border-radius:10px;font-size:13px;font-family:Nunito,sans-serif;background:var(--bg);">' +
       '<button data-oid="'+id+'" onclick="addCustomX(this)" style="padding:9px 14px;background:var(--gl);color:var(--gd);border:2px solid var(--g);border-radius:9px;font-family:Nunito,sans-serif;font-size:13px;font-weight:800;cursor:pointer;">+</button>' +
     '</div>';
+
+    // Aktivatsiya alohida bo‘limi (usta xizmatiga qo‘shilmaydi)
+    var addedA = (o.aktivatsiyalar||[]).length ? (o.aktivatsiyalar||[]).map(function(a,ai){
+      return '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #D7CCFF;gap:8px;"><span style="font-size:13px;font-weight:700;flex:1;">💻 '+a.name+'</span><span style="font-family:monospace;color:#6A1B9A;">'+fmt(a.price)+'</span><button data-oid="'+id+'" data-ai="'+ai+'" onclick="removeA(this)" style="background:#F3E5F5;border:0;color:#6A1B9A;border-radius:6px;padding:4px 8px;">×</button></div>';
+    }).join('') : '';
+    var activationRow = '<div style="margin-top:14px;padding-top:12px;border-top:2px dashed #D7CCFF;"><div style="font-size:11px;font-weight:900;color:#6A1B9A;text-transform:uppercase;margin-bottom:8px;">💻 Aktivatsiya</div>'+addedA+'<div style="display:flex;gap:6px;flex-wrap:wrap;"><input id="det-an" placeholder="Aktivatsiya nomi" style="flex:1;min-width:130px;padding:9px;border:2px solid #D7CCFF;border-radius:9px;"><input id="det-ap" type="number" placeholder="Narxi" style="width:120px;padding:9px;border:2px solid #D7CCFF;border-radius:9px;"><button data-oid="'+id+'" onclick="addActivationDetail(this)" style="padding:8px 12px;background:#F3E5F5;color:#6A1B9A;border:2px solid #B39DDB;border-radius:9px;font-weight:800;">+</button></div></div>';
 
     // Zapchastlar bloki
     var addedZ = (o.zapchastlar||[]).length ?
@@ -1991,9 +1987,11 @@ function openDet(id) {
     var xizmatSum = (o.xizmatlar||[]).reduce(function(s,x){return s+(x.price||0);},0);
     var zSum = (o.zapchastlar||[]).reduce(function(s,z){return s+(z.price||0);},0);
     var diagSum = o.hasDiag ? (o.diagP||diagP) : 0;
+    var activationSum = (o.aktivatsiyalar||[]).reduce(function(s,a){return s+(a.price||0);},0);
     var jamiSumHtml = '';
     if (xizmatSum > 0) jamiSumHtml += '<div style="display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.8);margin-bottom:3px;"><span>🔧 Usta haqqi</span><span style="font-family:monospace;">'+fmt(xizmatSum)+' som</span></div>';
     if (zSum > 0) jamiSumHtml += '<div style="display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.8);margin-bottom:3px;"><span>⚙️ Zapchastlar</span><span style="font-family:monospace;">'+fmt(zSum)+' som</span></div>';
+    if (activationSum > 0) jamiSumHtml += '<div style="display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.8);margin-bottom:3px;"><span>💻 Aktivatsiya</span><span style="font-family:monospace;">'+fmt(activationSum)+' som</span></div>';
     if (diagSum > 0) jamiSumHtml += '<div style="display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.8);margin-bottom:3px;"><span>🔍 Diagnostika</span><span style="font-family:monospace;">'+fmt(diagSum)+' som</span></div>';
 
     var totalRow = '<div style="background:linear-gradient(120deg,#007A2F,#00C853);border-radius:10px;padding:13px 16px;margin-top:12px;">' +
@@ -2005,18 +2003,24 @@ function openDet(id) {
     '</div>';
 
     xizmatBlok = '<div style="margin-top:14px;padding-top:12px;border-top:2px dashed var(--border);">' +
+      ustaRow +
       '<div style="font-size:11px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">Xizmatlar</div>' +
       diagRow +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;">'+chips+'</div>' +
       customRow +
       addedX +
       zapchastRow +
+      activationRow +
       totalRow +
       izohRow +
     '</div>';
 
-  } else if (currentRole === 'rahbar') {
-    // Rahbar - to'liq tahrirlash
+  } else if (false) {
+    // (eski, ishlatilmaydigan blok - qoldirildi, hech qachon ishga tushmaydi)
+    var ustaRow = '<div style="margin-bottom:12px;">' +
+      '<label style="display:block;font-size:11px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;">Usta</label>' +
+      '<input id="det-usta" data-oid="'+id+'" value="'+(o.usta||'')+'" placeholder="Usta ismi..." oninput="saveUsta(this)" style="width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:11px;font-family:Nunito,sans-serif;font-size:14px;font-weight:600;color:var(--text);background:var(--bg);">' +
+    '</div>';
     var chips = xizmatlar.map(function(x, i) {
       var already = (o.xizmatlar||[]).some(function(ox){return ox.name===x.name;});
       return '<div data-oid="'+id+'" data-idx="'+i+'" onclick="toggleChip(this)" style="padding:9px 8px;border:2px solid '+(already?'var(--g)':'var(--border)')+';border-radius:10px;font-size:11px;font-weight:700;color:'+(already?'var(--gd)':'var(--muted)')+';background:'+(already?'var(--gl)':'var(--bg)')+';cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;">' +
@@ -2054,6 +2058,7 @@ function openDet(id) {
     if (zSum2>0) jh2+='<div style="display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.8);margin-bottom:3px;"><span>⚙️ Zapchastlar</span><span style="font-family:monospace;">'+fmt(zSum2)+' som</span></div>';
     if (diagSum2>0) jh2+='<div style="display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.8);margin-bottom:3px;"><span>🔍 Diagnostika</span><span style="font-family:monospace;">'+fmt(diagSum2)+' som</span></div>';
     xizmatBlok = '<div style="margin-top:14px;padding-top:12px;border-top:2px dashed var(--border);">' +
+      ustaRow +
       '<div style="font-size:11px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">Xizmatlar</div>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;">'+chips+'</div>' +
       '<div style="display:flex;gap:7px;margin-top:8px;">' +
@@ -2132,6 +2137,16 @@ function confirmDel(id) {
 function changeSt(id, newSt) {
   var o = orders.find(function(x){return String(x.id)===String(id);});
   if (!o) { toast('Topilmadi!'); return; }
+  if (['Yakun','Tolandi','BekorTolandi'].indexOf(newSt) > -1) {
+    var missingUsta = (o.xizmatlar||[]).map(function(x,i){return {x:x,i:i};})
+      .filter(function(item){return !String(item.x.usta||'').trim();});
+    if (missingUsta.length) {
+      toast('Buyurtmani yakunlash uchun har bir xizmatga usta biriktiring: ' +
+        missingUsta.map(function(item){return item.x.name;}).join(', '), 4500);
+      openDet(String(o.id));
+      return;
+    }
+  }
   if (newSt === 'Tolandi') { openTov(id, 'full'); return; }
   if (newSt === 'BekorTolandi') { openTov(id, 'diag'); return; }
   o.status = newSt;
@@ -2165,35 +2180,42 @@ function openTov(id, mode) {
   if (!o) return;
   document.getElementById('tov-id').value = id;
   document.getElementById('tov-mode').value = mode||'full';
-  document.getElementById('tov-title').textContent = mode==='diag'?'Diagnostika tolovi':'Tolov usuli';
+  document.getElementById('tov-title').textContent = mode==='diag'?'Diagnostika tolovi':'To‘lov summasi';
   var info=document.getElementById('tov-info');
-  if(mode==='diag'){info.style.display='block';info.textContent='Diagnostika: '+fmt(o.diagP||diagP)+' som';}
+  var due = mode==='diag' ? Number(o.diagP||diagP) : Math.max(0, Number(o.jami||0)-paymentSum(o));
+  if(mode==='diag'){info.style.display='block';info.textContent='Diagnostika: '+fmt(due)+' som';}
   else{info.style.display='none';}
+  document.getElementById('tov-amount').value = due || '';
+  document.getElementById('tov-balance').textContent = mode==='diag' ? '' : 'Qolgan qarz: '+fmt(due)+' so‘m';
   document.querySelectorAll('.tc-chip').forEach(function(c,i){c.classList.remove('on');if(i===0)c.classList.add('on');});
   document.getElementById('tov-ov').classList.add('on');
 }
-
 function closeTov() { document.getElementById('tov-ov').classList.remove('on'); }
-function pickTov(el,type){
-  document.querySelectorAll('.tc-chip').forEach(function(c){c.classList.remove('on');});
-  el.classList.add('on');
-}
-
+function pickTov(el,type){ document.querySelectorAll('.tc-chip').forEach(function(c){c.classList.remove('on');}); el.classList.add('on'); }
 function confirmTov(){
   var id=document.getElementById('tov-id').value;
   var mode=document.getElementById('tov-mode').value;
   var o=orders.find(function(x){return String(x.id)===String(id);});
   if(!o)return;
+  var amount=Number(document.getElementById('tov-amount').value);
   var chip=document.querySelector('.tc-chip.on div:last-child');
-  var type=chip?chip.textContent:'Naqd';
-  o.tolov=type;
-  if(mode==='diag'){o.status='BekorTolandi';o.nakType='diag';o.jami=o.diagP||diagP;}
-  else{o.status='Tolandi';o.nakType='full';}
+  var type=chip?chip.textContent.trim():'Naqd';
+  var target=mode==='diag' ? Number(o.diagP||diagP) : Number(o.jami||0);
+  var already=mode==='diag' ? 0 : paymentSum(o);
+  var remaining=Math.max(0,target-already);
+  if(!Number.isFinite(amount)||amount<=0){toast('To‘lov summasini kiriting!');return;}
+  if(amount>remaining){toast('To‘lov qolgan qarzdan oshmasligi kerak: '+fmt(remaining)+' so‘m');return;}
   if(!o.hist)o.hist=[];
-  o.hist.push({s:o.status+' - '+type,t:new Date().toLocaleString('uz-UZ'),rol:currentRole});
+  var now=new Date();
+  o.hist.push({s:'To‘lov qabul qilindi - '+type,t:now.toLocaleString('uz-UZ'),paidAt:now.toISOString(),rol:currentRole,payment:true,amount:amount,type:type});
+  o.tolov=type;
+  if(mode==='diag'){o.nakType='diag';o.jami=target;o.status='BekorTolandi';}
+  else if(already+amount>=target){o.status='Tolandi';o.nakType='full';}
+  // Qisman to'lovda buyurtmaning ish statusi o'zgarmaydi.
   save();closeTov();closeDet();renderO();renderStats();
-  toast('Tolandi: '+type);
-  setTimeout(function(){openNak(o);},400);
+  var left=Math.max(0,target-(already+amount));
+  toast(left>0 ? 'Qisman to‘lov saqlandi. Qoldiq: '+fmt(left)+' so‘m' : 'To‘liq to‘lov saqlandi: '+fmt(amount)+' so‘m');
+  if(left===0 && mode!=='diag') setTimeout(function(){openNak(o);},400);
   updateInSupabase(o);
 }
 
@@ -2225,6 +2247,29 @@ function saveIzoh(el) {
   updateInSupabase(o);
 }
 
+function saveUsta(el) {
+  var id = el.getAttribute('data-oid');
+  var o = orders.find(function(x){return String(x.id)===String(id);});
+  if (!o) return;
+  o.usta = el.value;
+  save();
+  updateInSupabase(o);
+  renderO();
+}
+
+function saveUstaBtn(btn) {
+  var id = btn.getAttribute('data-oid');
+  var o = orders.find(function(x){return String(x.id)===String(id);});
+  if (!o) return;
+  var input = document.getElementById('det-usta');
+  var val = input ? input.value.trim() : '';
+  o.usta = val;
+  save();
+  updateInSupabase(o);
+  renderO();
+  toast('✅ Usta saqlandi: ' + (val || '—'));
+}
+
 function nakOpen2(elId) {
   var id = elId.replace('nb-', '');
   for (var i=0; i<orders.length; i++) {
@@ -2239,220 +2284,26 @@ function detOpen2(elId) {
   var id = elId.replace('db-', '');
   openDet(id);
 }
-
-// ═══ ADMIN MODULE LOGIC ═══
-// ══════════════════════════════════════════════════════════
-// ADMIN MODULI — haqiqiy `orders` massividan ishlaydi
-// (mavjud fmt(), save(), saveToSupabase(), getNextId(), openNak() qayta ishlatiladi)
-// ══════════════════════════════════════════════════════════
-var ADM_LABELS = {
-  Yangi:{l:'Yangi qabul',c:'adm-b-yangi'},
-  Diagnostika:{l:'Diagnostika',c:'adm-b-diag'},
-  Kelishildi:{l:'Kelishildi',c:'adm-b-kel'},
-  Jarayonda:{l:'Jarayonda',c:'adm-b-jar'},
-  Yakun:{l:"Yakunlandi / To'lov kutilmoqda",c:'adm-b-yak'},
-  Tolandi:{l:"To'landi",c:'adm-b-tol'},
-  Bekor:{l:"Xizmat ko'rsatilmadi",c:'adm-b-bekor'},
-  BekorTolandi:{l:"Xizmat ko'rsatilmadi",c:'adm-b-bekor'}
-};
-
-function admManbaLabel(o){
-  return o.manba==='avtosalon' ? '🏢 Avtosalon' : o.manba==='hamkor' ? '🤝 Hamkor' : "👤 Mijozning o'zi";
-}
-function admActiveOrders(){
-  // Korzinkaga o'tkazilgan (deleted_at bor) zayavkalar Admin ro'yxatida ko'rinmaydi
-  return orders.filter(function(o){ return !o.deleted_at; });
-}
-var admFilteredCache = [];
-
-function renderAdminStats(){
-  var list = admActiveOrders();
-  var now = new Date();
-  var todayCount = list.filter(function(o){
-    var d = new Date(o.ts || 0);
-    return d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth() && d.getDate()===now.getDate();
-  }).length;
-  var c = {Jarayonda:0, Yakun:0, Tolandi:0};
-  list.forEach(function(o){ if(c[o.status]!==undefined) c[o.status]++; });
-  var cards = [
-    {ic:'🚗',v:todayCount,l:'Bugun kelgan'},
-    {ic:'🔧',v:c.Jarayonda,l:'Jarayonda'},
-    {ic:'✅',v:c.Yakun,l:"Yakunlangan / To'lov kutilmoqda"},
-    {ic:'💰',v:c.Tolandi,l:"To'langan"}
-  ];
-  var el = document.getElementById('statGrid');
-  if (el) el.innerHTML = cards.map(function(x){
-    return '<div class="adm-stat"><div class="adm-sic">'+x.ic+'</div><div class="adm-sval">'+x.v+'</div><div class="adm-slbl">'+x.l+'</div></div>';
-  }).join('');
-}
-
-function renderAdminTable(){
-  var q = (document.getElementById('admSearch')?document.getElementById('admSearch').value:'').toLowerCase();
-  var stF = document.getElementById('admStatusFilter')?document.getElementById('admStatusFilter').value:'';
-  var list = admActiveOrders().filter(function(o){
-    var m = !q || (o.ismi||'').toLowerCase().indexOf(q)>-1 || (o.tel||'').indexOf(q)>-1 ||
-      (o.raqam||'').toLowerCase().indexOf(q)>-1 || (o.vin||'').toLowerCase().indexOf(q)>-1 ||
-      (o.mashina||'').toLowerCase().indexOf(q)>-1 || (o.id||'').toLowerCase().indexOf(q)>-1 ||
-      (o.salon||'').toLowerCase().indexOf(q)>-1;
-    var ms = !stF || o.status===stF;
-    return m && ms;
-  });
-  admFilteredCache = list;
-  var tbody = document.getElementById('tbody');
-  if (!tbody) return;
-  if (!list.length) {
-    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:30px;color:var(--muted);">Zayavka topilmadi</td></tr>';
-    return;
-  }
-  tbody.innerHTML = list.map(function(o,i){
-    var st = ADM_LABELS[o.status] || {l:o.status,c:''};
-    var holatTxt = o.mijoz_holati==='mashinani_qoldirdi' ? '<span class="adm-holat-qold">🚗 Mashinani qoldirdi</span>' : '<span class="adm-holat-kut">🪑 Kutib turadi</span>';
-    return '<tr class="adm-row" onclick="openAdminDetail('+i+')">'+
-      '<td class="adm-idc">'+o.id+'</td>'+
-      '<td>'+(o.sana||'—')+'</td>'+
-      '<td><b>'+(o.ismi||o.salon||'—')+'</b><br><span style="color:var(--muted);font-size:11px;">'+admManbaLabel(o)+'</span></td>'+
-      '<td>'+(o.mashina||'—')+(o.yili?' '+o.yili:'')+'</td>'+
-      '<td>'+(o.raqam||(o.vin?('VIN: '+o.vin):'—'))+'</td>'+
-      '<td style="max-width:180px;white-space:normal;">'+(o.muammo||'—')+'</td>'+
-      '<td><span class="adm-badge '+st.c+'">'+st.l+'</span></td>'+
-      '<td>'+holatTxt+'</td>'+
-      '<td><button class="adm-viewbtn" onclick="event.stopPropagation();openAdminDetail('+i+')">👁</button></td>'+
-    '</tr>';
-  }).join('');
-}
-
-var admCurrentOrder = null;
-
-function openAdminDetail(i){
-  var o = admFilteredCache[i];
-  if (!o) return;
-  admCurrentOrder = o;
-  var st = ADM_LABELS[o.status] || {l:o.status,c:''};
-  document.getElementById('d-title').textContent = o.id + ' — ' + (o.ismi||o.salon||'—');
-
-  var xList = (o.xizmatlar||[]).length ?
-    '<div class="adm-d-sec"><div class="adm-d-lbl">Xizmatlar</div>' +
-    (o.xizmatlar||[]).map(function(x){ return '<div class="adm-d-row"><span>'+x.name+'</span><b>'+fmt(x.price)+"</b></div>"; }).join('') +
-    '</div>' : '';
-  var zList = (o.zapchastlar||[]).length ?
-    '<div class="adm-d-sec"><div class="adm-d-lbl">Zapchastlar</div>' +
-    (o.zapchastlar||[]).map(function(z){ return '<div class="adm-d-row"><span>'+z.name+(z.qty?(' ×'+z.qty):'')+'</span><b>'+fmt((z.qty||1)*z.price)+"</b></div>"; }).join('') +
-    '</div>' : '';
-
-  document.getElementById('d-body').innerHTML =
-    '<div class="adm-d-sec"><div class="adm-d-lbl">Mijoz</div>'+
-      '<div class="adm-d-row"><span>Ism</span><b>'+(o.ismi||'—')+'</b></div>'+
-      '<div class="adm-d-row"><span>Telefon</span><b>'+(o.tel||'—')+'</b></div>'+
-      '<div class="adm-d-row"><span>Manba</span><b>'+admManbaLabel(o)+'</b></div>'+
-      (o.salon?('<div class="adm-d-row"><span>Avtosalon</span><b>'+o.salon+'</b></div>'):'')+
-    '</div>'+
-    '<div class="adm-d-sec"><div class="adm-d-lbl">Avtomobil</div>'+
-      '<div class="adm-d-row"><span>Model</span><b>'+(o.mashina||'—')+'</b></div>'+
-      '<div class="adm-d-row"><span>Yili</span><b>'+(o.yili||'—')+'</b></div>'+
-      '<div class="adm-d-row"><span>Raqam</span><b>'+(o.raqam||'—')+'</b></div>'+
-      '<div class="adm-d-row"><span>VIN</span><b>'+(o.vin||'—')+'</b></div>'+
-    '</div>'+
-    '<div class="adm-d-sec"><div class="adm-d-lbl">Zayavka</div>'+
-      '<div class="adm-d-row"><span>Kelgan vaqt</span><b>'+(o.sana||'—')+'</b></div>'+
-      '<div class="adm-d-row"><span>Muammo</span><b style="text-align:right;max-width:60%;">'+(o.muammo||'—')+'</b></div>'+
-      '<div class="adm-d-row"><span>Mijoz holati</span><b>'+(o.mijoz_holati==='mashinani_qoldirdi'?'Mashinani qoldirdi':'Kutib turadi')+'</b></div>'+
-      '<div class="adm-d-row"><span>Status</span><span class="adm-badge '+st.c+'">'+st.l+'</span></div>'+
-    '</div>'+
-    xList + zList +
-    '<div class="adm-d-sec"><div class="adm-d-row"><span>Jami summa</span><b>'+fmt(o.jami)+"</b></div></div>"+
-    '<div class="adm-notice">ℹ️ Admin bu zayavkani o\'zgartira olmaydi. Xizmat, zapchast, narx, status va to\'lov faqat Operator/Rahbar tomonidan boshqariladi.</div>';
-  document.getElementById('ov').classList.add('adm-on');
-  document.getElementById('detail').classList.add('adm-on');
-}
-function closeAdminDetail(){
-  document.getElementById('ov').classList.remove('adm-on');
-  document.getElementById('detail').classList.remove('adm-on');
-}
-function admOpenNakladnoy(){
-  if (admCurrentOrder) openNak(admCurrentOrder);
-}
-
-renderAdminStats();
-renderAdminTable();
-
-// ═══ YANGI ZAYAVKA — endi HAQIQIY Supabase'ga yoziladi ═══
-var curManba = 'mijoz';
-var curHolat = 'kutadi';
-
-function openAdminForm(){
-  document.getElementById('formOv').classList.add('adm-on');
-}
-function closeAdminForm(){
-  document.getElementById('formOv').classList.remove('adm-on');
-  ['fm-ismi','fm-tel','fm-mashina','fm-yili','fm-raqam','fm-vin','fm-salon','fm-muammo'].forEach(function(id){
-    var el = document.getElementById(id); if(el) el.value = '';
-  });
-  document.querySelectorAll('#manbaChips .adm-chip').forEach(function(c,i){ c.classList.toggle('adm-on', i===0); });
-  document.querySelectorAll('#holatChips .adm-chip').forEach(function(c,i){ c.classList.toggle('adm-on', i===0); });
-  curManba = 'mijoz'; curHolat = 'kutadi';
-  document.getElementById('salonField').style.display = 'none';
-}
-function pickAdminManba(el){
-  document.querySelectorAll('#manbaChips .adm-chip').forEach(function(c){ c.classList.remove('adm-on'); });
-  el.classList.add('adm-on');
-  curManba = el.dataset.v;
-  document.getElementById('salonField').style.display = (curManba==='avtosalon') ? 'block' : 'none';
-}
-function pickAdminHolat(el){
-  document.querySelectorAll('#holatChips .adm-chip').forEach(function(c){ c.classList.remove('adm-on'); });
-  el.classList.add('adm-on');
-  curHolat = el.dataset.v;
-}
-function showAdminList(){
-  document.getElementById('nav-zayavkalar').classList.add('adm-on');
-}
-
-function submitAdminForm(){
-  var ismi = document.getElementById('fm-ismi').value.trim();
-  var tel = document.getElementById('fm-tel').value.trim();
-  var mashina = document.getElementById('fm-mashina').value.trim();
-  var yili = document.getElementById('fm-yili').value.trim();
-  var raqam = document.getElementById('fm-raqam').value.trim().toUpperCase();
-  var vin = document.getElementById('fm-vin').value.trim().toUpperCase();
-  var salon = document.getElementById('fm-salon').value.trim();
-  var muammo = document.getElementById('fm-muammo').value.trim();
-
-  if (curManba === 'avtosalon') {
-    if (!mashina) { alert('Avtomobil modeli kiritilsin!'); return; }
-    if (!vin) { alert('Avtosalon uchun VIN majburiy!'); return; }
-    if (!salon) { alert('Salon nomi kiritilsin!'); return; }
-  } else {
-    if (!ismi || !tel || !mashina) { alert('Ismi, telefon va avtomobil kiritilsin!'); return; }
-  }
-
-  var newOrder = {
-    id: 'EV-' + String(getNextId()).padStart(4,'0'),
-    sana: new Date().toLocaleString('uz-UZ'),
-    tip: 'z1',
-    ismi: ismi||'', tel: tel||'', mashina: mashina||'', raqam: raqam||'', muammo: muammo||'',
-    vin: vin||'', salon: salon||'', voucher: '',
-    manba: curManba, mijoz_holati: curHolat, yili: yili||'', filial: 'asosiy',
-    xizmatlar: [], xStr: '', zapchastlar: [], zT: 0,
-    usta: '', ustalar: [],
-    hasDiag: false, diagP: 0, diag: '',
-    xT: 0, jami: 0,
-    status: 'Yangi', tolov: '', nakType: 'full',
-    ts: Date.now(),
-    deleted_at: null, deleted_by: null,
-    hist: [{who:'Admin', s:'Yangi', t: new Date().toLocaleString('uz-UZ'), rol:'admin', what:'Zayavka Admin tomonidan yaratildi'}]
-  };
-
-  orders.unshift(newOrder);
-  save();
-  saveToSupabase(newOrder);
-
-  renderAdminTable();
-  renderAdminStats();
-  closeAdminForm();
-  showAdminList();
-  toast(newOrder.id + ' yaratildi!');
-}
-
 </script>
+
+<!-- KASSA TUSHUMLARI TAFSILOTI -->
+<div id="kassa-details-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:900;align-items:center;justify-content:center;padding:14px;">
+  <div style="background:var(--bg);border-radius:16px;padding:18px;width:100%;max-width:760px;max-height:85vh;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.3);">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+      <div style="font-size:16px;font-weight:900;">💰 Kassa tushumlari tafsiloti</div>
+      <button onclick="closeKassaDetails()" style="border:0;background:var(--gl);color:var(--gd);border-radius:9px;padding:8px 12px;font-weight:800;cursor:pointer;">✕ Yopish</button>
+    </div>
+    <div id="kassa-details-total" style="font-weight:900;font-size:20px;color:var(--gd);margin-bottom:12px;"></div>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:480px;">
+        <thead><tr style="background:var(--gl);text-align:left;"><th style="padding:10px;">Sana</th><th style="padding:10px;">Buyurtma</th><th style="padding:10px;">To‘lov turi</th><th style="padding:10px;text-align:right;">Summa</th></tr></thead>
+        <tbody id="kassa-details-rows"></tbody>
+      </table>
+    </div>
+    <div id="kassa-details-empty" style="display:none;color:var(--muted);padding:18px 4px;">Tanlangan davrda to‘lovlar topilmadi.</div>
+    <div style="font-size:11px;color:var(--muted);margin-top:12px;">Buyurtma tafsilotlarini ko‘rish uchun «Zayavkalar» bo‘limidan buyurtma raqamini qidiring.</div>
+  </div>
+</div>
+
 </body>
 </html>
