@@ -3177,7 +3177,7 @@ function renderAdminTable(){
       (o.raqam||'').toLowerCase().indexOf(q)>-1 || (o.vin||'').toLowerCase().indexOf(q)>-1 ||
       (o.mashina||'').toLowerCase().indexOf(q)>-1 || (o.id||'').toLowerCase().indexOf(q)>-1 ||
       (o.salon||'').toLowerCase().indexOf(q)>-1;
-    var ms = !stF || o.status===stF;
+    var ms = !stF || o.status===stF || (stF==='Bekor' && o.status==='BekorTolandi');
     return m && ms;
   });
   admFilteredCache = list;
@@ -3443,7 +3443,7 @@ function renderOpTable(){
   // statuslar/ustalar filtr ro'yxatlarini bir marta to'ldiramiz
   var fltSel = document.getElementById('op-flt');
   if (fltSel && fltSel.options.length <= 1) {
-    fltSel.innerHTML = '<option value="">Barcha statuslar</option>' + Object.keys(OP_LABELS).map(function(s){ return '<option value="'+s+'">'+OP_LABELS[s].l+'</option>'; }).join('');
+    fltSel.innerHTML = '<option value="">Barcha statuslar</option>' + Object.keys(OP_LABELS).filter(function(s){ return s!=='BekorTolandi'; }).map(function(s){ return '<option value="'+s+'">'+OP_LABELS[s].l+'</option>'; }).join('');
   }
   var ufltSel = document.getElementById('op-usta-flt');
   if (ufltSel && ufltSel.options.length <= 1) {
@@ -3452,7 +3452,7 @@ function renderOpTable(){
 
   var filtered = list.filter(function(o){
     var mq = !q || (o.ismi||'').toLowerCase().indexOf(q)>-1 || (o.tel||'').indexOf(q)>-1 || (o.raqam||'').toLowerCase().indexOf(q)>-1 || (o.vin||'').toLowerCase().indexOf(q)>-1 || (o.mashina||'').toLowerCase().indexOf(q)>-1 || String(o.id).toLowerCase().indexOf(q)>-1;
-    var mf = !fs || o.status===fs;
+    var mf = !fs || o.status===fs || (fs==='Bekor' && o.status==='BekorTolandi');
     var mu = !fu || opOrderUstaNames(o).indexOf(fu)>-1;
     return mq && mf && mu;
   });
@@ -3956,7 +3956,7 @@ function renderRhFilialTable(){
   var ustaF = document.getElementById('rh-fd-usta').value;
   var list = rhFilialOrders().filter(function(o){
     var m = !q || (o.ismi||'').toLowerCase().indexOf(q)>-1 || (o.tel||'').indexOf(q)>-1 || (o.raqam||'').toLowerCase().indexOf(q)>-1 || (o.vin||'').toLowerCase().indexOf(q)>-1 || String(o.id).toLowerCase().indexOf(q)>-1;
-    var ms = !stF || o.status===stF;
+    var ms = !stF || o.status===stF || (stF==='Bekor' && o.status==='BekorTolandi');
     var mu = !ustaF || (o.xizmatlar||[]).some(function(x){return x.usta===ustaF;});
     return m && ms && mu;
   });
