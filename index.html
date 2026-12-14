@@ -767,7 +767,7 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
         </div>
         <table>
           <thead><tr>
-            <th>ID</th><th>Kelgan vaqt</th><th>Mijoz / Manba</th><th>Avtomobil</th><th>Raqam/VIN</th><th>Usta</th><th>Status</th><th>Jami</th><th></th>
+            <th>ID</th><th>Kelgan vaqt</th><th>Mijoz / Manba</th><th>Avtomobil</th><th>Raqam/VIN</th><th>Usta</th><th>Necha kun</th><th>Status</th><th>Jami</th><th></th>
           </tr></thead>
           <tbody id="op-tbody"></tbody>
         </table>
@@ -1465,7 +1465,7 @@ async function loadFromSupabase() {
           hist: r.hist || [], zapchastlar: r.zapchastlar || [], zT: r.z_total || 0, vin: r.vin || '', salon: r.salon || '', voucher: r.voucher || '', tip: r.tip || 'z1', crmStatus: r.crm_status || 'pending', crmNote: r.crm_note || '', ts: r.ts,
           manba: r.manba || '', mijoz_holati: r.mijoz_holati || '', yili: r.yili || '',
           filial: r.filial || '', deleted_at: r.deleted_at || null, deleted_by: r.deleted_by || null,
-          ustalar: r.ustalar || []
+          ustalar: r.ustalar || [], topshirilganSana: r.topshirilgan_sana || null
         };
       });
       // Lokal va Supabase ma'lumotlarni birlashtirish (Supabase ustunlik qiladi)
@@ -1508,7 +1508,7 @@ async function saveToSupabase(order) {
     hist: order.hist || [], zapchastlar: order.zapchastlar || [], z_total: order.zT || 0, vin: order.vin || '', salon: order.salon || '', voucher: order.voucher || '', tip: order.tip || 'z1', crm_status: order.crmStatus || 'pending', crm_note: order.crmNote || '', ts: order.ts, izoh: order.izoh || '',
     manba: order.manba || '', mijoz_holati: order.mijoz_holati || '', yili: order.yili || '',
     filial: order.filial || '', deleted_at: order.deleted_at || null, deleted_by: order.deleted_by || null,
-    ustalar: order.ustalar || []
+    ustalar: order.ustalar || [], topshirilgan_sana: order.topshirilganSana || null
   };
   try {
     // UPSERT: agar mavjud bo'lsa yangilaydi, bo'lmasa qo'shadi
@@ -1563,7 +1563,7 @@ async function _updateInSupabaseNow(order) {
     diag: order.diag || '', zapchastlar: order.zapchastlar || [], z_total: order.zT || 0, vin: order.vin || '', salon: order.salon || '', voucher: order.voucher || '', tip: order.tip || 'z1', crm_status: order.crmStatus || 'pending', crm_note: order.crmNote || '', ts: order.ts, izoh: order.izoh || '',
     manba: order.manba || '', mijoz_holati: order.mijoz_holati || '', yili: order.yili || '',
     filial: order.filial || '', deleted_at: order.deleted_at || null, deleted_by: order.deleted_by || null,
-    ustalar: order.ustalar || []
+    ustalar: order.ustalar || [], topshirilgan_sana: order.topshirilganSana || null
   };
   try {
     var res = await fetch(SB_URL + '/rest/v1/zayavkalar?id=eq.' + encodeURIComponent(order.id), {
@@ -2224,6 +2224,14 @@ function saveServiceBoshqaIsm(id,xi,value) {
   var o=orders.find(function(x){return String(x.id)===String(id);}); if(!o||!o.xizmatlar||!o.xizmatlar[xi])return;
   o.xizmatlar[xi].boshqaIsm=(value||'').trim(); save(); updateInSupabase(o);
 }
+function markTopshirildi(btn){
+  var id = btn.dataset.oid;
+  var o = orders.find(function(x){return String(x.id)===String(id);}); if(!o) return;
+  o.topshirilganSana = Date.now();
+  save(); updateInSupabase(o);
+  toast('✅ Mijozga topshirildi deb belgilandi!');
+  openDet(id);
+}
 function toggleServiceRol(id,xi) {
   var o=orders.find(function(x){return String(x.id)===String(id);}); if(!o||!o.xizmatlar||!o.xizmatlar[xi])return;
   o.xizmatlar[xi].rol = (o.xizmatlar[xi].rol==='yordamchi') ? 'asosiy' : 'yordamchi';
@@ -2794,6 +2802,22 @@ function openDet(id) {
       '</div>' +
     '</div>';
 
+    var topshirishRow = (function(){
+      var kelganTs = o.ts || 0;
+      var endTs = o.topshirilganSana || Date.now();
+      var days = kelganTs ? Math.max(0, Math.floor((endTs - kelganTs)/86400000)) : null;
+      var statusTxt = o.topshirilganSana
+        ? ('✅ Mijozga topshirilgan: ' + new Date(o.topshirilganSana).toLocaleString('uz-UZ'))
+        : '🚗 Hali mijozga topshirilmagan';
+      var daysTxt = (days!==null) ? (days + ' kun' + (o.topshirilganSana ? ' turdi' : ' bo\'ldi')) : '';
+      var btn = o.topshirilganSana ? '' : '<button data-oid="'+id+'" onclick="markTopshirildi(this)" style="margin-top:6px;padding:8px 14px;background:var(--g);color:#fff;border:none;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;">✅ Mijozga topshirildi</button>';
+      return '<div style="margin-top:10px;padding:10px 12px;background:var(--bg);border-radius:10px;border:1.5px solid var(--border);">' +
+        '<div style="font-size:12px;font-weight:700;">'+statusTxt+'</div>' +
+        (daysTxt ? '<div style="font-size:11px;color:var(--muted);margin-top:3px;">⏱ '+daysTxt+'</div>' : '') +
+        btn +
+      '</div>';
+    })();
+
     xizmatBlok = '<div style="margin-top:14px;padding-top:12px;border-top:2px dashed var(--border);">' +
       '<div style="font-size:11px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">Xizmatlar</div>' +
       diagRow +
@@ -2803,6 +2827,7 @@ function openDet(id) {
       zapchastRow +
       activationRow +
       totalRow +
+      topshirishRow +
       izohRow +
     '</div>';
 
@@ -3419,11 +3444,12 @@ function renderOpTable(){
       '<td><b>'+(o.ismi||o.salon||"Noma'lum")+'</b><br><span style="color:var(--muted);font-size:10.5px;">'+opManbaLabel(o.manba)+'</span></td>'+
       '<td>'+(o.mashina||'')+'</td><td>'+(o.raqam||(o.vin?('VIN: '+o.vin):'—'))+'</td>'+
       '<td>'+ustaTags+'</td>'+
+      '<td>'+(function(){ var kelgan=o.ts||0; if(!kelgan) return '—'; var end=o.topshirilganSana||Date.now(); var d=Math.max(0,Math.floor((end-kelgan)/86400000)); return d+' kun'+(o.topshirilganSana?' (topshirilgan)':''); })()+'</td>'+
       '<td><span class="op-badge '+st.c+'">'+st.l+'</span></td>'+
       '<td style="font-family:\'Space Mono\',monospace;font-weight:700;">'+fmt(o.jami||0)+'</td>'+
       '<td><button class="op-viewbtn" onclick="event.stopPropagation();openDet(\''+o.id+'\')">👁</button></td>'+
     '</tr>';
-  }).join('') || '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:30px;">Zayavka topilmadi</td></tr>';
+  }).join('') || '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:30px;">Zayavka topilmadi</td></tr>';
 }
 
 function renderOpToday(){
