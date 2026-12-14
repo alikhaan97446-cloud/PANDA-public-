@@ -3603,7 +3603,7 @@ function rhInPeriod(o, selId){
   if(period==='lastmonth'){ var lm=new Date(now.getFullYear(),now.getMonth()-1,1); return d.getFullYear()===lm.getFullYear() && d.getMonth()===lm.getMonth(); }
   return true;
 }
-function rhDashboardOrders(){ return rhActiveOrders().filter(rhInPeriod); }
+function rhDashboardOrders(){ return rhActiveOrders().filter(function(o){ return rhInPeriod(o); }); }
 
 function rhGo(p, el){
   document.querySelectorAll('.rh-page').forEach(function(x){x.classList.remove('rh-on');});
