@@ -665,6 +665,7 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
           <div><span class="adm-f-lbl">Ism-familiya</span><input class="adm-f-input" id="fm-ismi" placeholder="Arslan Karimov"></div>
           <div><span class="adm-f-lbl">Telefon</span><input class="adm-f-input" id="fm-tel" placeholder="+998 90 123 45 67"></div>
         </div>
+        <div id="fm-filialWrap" style="display:none;margin-top:8px;"><span class="adm-f-lbl">🏢 Filial</span><select class="adm-f-input" id="fm-filial"></select></div>
       </div>
 
       <div class="adm-f-sec">
@@ -819,6 +820,7 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
           <input id="op-nf-ismi" class="op-f-input" placeholder="Ism-familiya">
           <input id="op-nf-tel" class="op-f-input" placeholder="+998 90 123 45 67">
         </div>
+        <div id="op-nf-filialWrap" style="display:none;margin-top:8px;"><span class="op-f-lbl">🏢 Filial</span><select id="op-nf-filial" class="op-f-input"></select></div>
       </div>
       <div class="op-f-sec">
         <span class="op-f-lbl">🚗 Avtomobil</span>
@@ -1427,12 +1429,33 @@ var SB_HEADERS = {
   'Authorization': 'Bearer ' + SB_KEY
 };
 
+// ═══ XAVFSIZLIK (XSS): matndagi xavfli belgilar (< > " `) toliq kenglikdagi oxshash belgiga almashtiriladi ═══
+// Shunda kiritilgan matn hech qachon HTML teg yoki atribut sifatida ishlay olmaydi.
+// Barcha yozish (sbFetch body) va o'qish (Supabase javobi) shu orqali o'tadi.
+function cleanTxt(t) {
+  return String(t).replace(/</g, '\uFF1C').replace(/>/g, '\uFF1E').replace(/"/g, '\u2033').replace(/`/g, '\u2019');
+}
+function cleanDeep(v) {
+  if (typeof v === 'string') return cleanTxt(v);
+  if (Array.isArray(v)) return v.map(cleanDeep);
+  if (v && typeof v === 'object') {
+    var r = {};
+    Object.keys(v).forEach(function(k) { r[k] = cleanDeep(v[k]); });
+    return r;
+  }
+  return v;
+}
+
 async function sbFetch(path, opts) {
   try {
+    opts = Object.assign({}, opts);
+    if (typeof opts.body === 'string') {
+      try { opts.body = JSON.stringify(cleanDeep(JSON.parse(opts.body))); } catch(e0) {}
+    }
     var res = await fetch(SB_URL + '/rest/v1/' + path, Object.assign({headers: SB_HEADERS}, opts));
     if (!res.ok) throw new Error(await res.text());
     var text = await res.text();
-    return text ? JSON.parse(text) : [];
+    return text ? cleanDeep(JSON.parse(text)) : [];
   } catch(e) {
     console.error('Supabase error:', e);
     return null;
@@ -1455,6 +1478,25 @@ var RH_OPERATORLAR = []; // [{id, ism, faol}]
   } catch(e) {}
 })();
 
+// Yangi zayavka formalaridagi filial tanlash. Birinchi filial 'asosiy' kaliti bilan saqlanadi (eski zayavkalar bilan mos).
+function fillFilialSelects() {
+  var act = RH_FILIALLAR.filter(function(x){ return x.faol !== false; });
+  [['fm-filial','fm-filialWrap'], ['op-nf-filial','op-nf-filialWrap']].forEach(function(pr) {
+    var sel = document.getElementById(pr[0]), wrap = document.getElementById(pr[1]);
+    if (!sel || !wrap) return;
+    var cur = sel.value;
+    sel.innerHTML = act.map(function(x, i) {
+      return '<option value="' + (i === 0 ? 'asosiy' : x.nomi) + '">' + x.nomi + '</option>';
+    }).join('');
+    if (cur) sel.value = cur;
+    wrap.style.display = act.length > 1 ? 'block' : 'none';
+  });
+}
+function getNewFilial(selId) {
+  var el = document.getElementById(selId);
+  return (el && el.value) ? el.value : 'asosiy';
+}
+
 async function loadRefLists() {
   var f = await sbFetch('filiallar?select=*&order=id');
   var u = await sbFetch('ustalar?select=*&order=id');
@@ -1470,7 +1512,7 @@ async function loadRefLists() {
   if (typeof renderOpList === 'function' && document.getElementById('op-sessionScreen')) renderOpList();
   if (typeof renderOpUstalar === 'function' && document.getElementById('op-page-ustalar')) renderOpUstalar();
   if (document.getElementById('op-fltUsta')) renderOpTable();
-  if (typeof renderOpNewFilialOptions === 'function') renderOpNewFilialOptions();
+  fillFilialSelects();
   if (typeof renderRhSozlamalar === 'function' && document.getElementById('rh-page-sozlamalar')) renderRhSozlamalar();
 }
 function rhAddRefItem(table, field, value) {
@@ -1500,7 +1542,7 @@ async function loadFromSupabase() {
       console.error('Load error:', res.status, errText);
       return;
     }
-    var data = await res.json();
+    var data = cleanDeep(await res.json());
     console.log('Supabase dan keldi:', data ? data.length : 0, 'ta');
     if (Array.isArray(data) && data.length > 0) {
       var sbOrders = data.map(function(r) {
@@ -1520,7 +1562,7 @@ async function loadFromSupabase() {
         };
       });
       // Lokal va Supabase ma'lumotlarni birlashtirish (Supabase ustunlik qiladi)
-      var localOrders = JSON.parse(localStorage.getItem('po') || '[]');
+      var localOrders = cleanDeep(JSON.parse(localStorage.getItem('po') || '[]'));
       var merged = sbOrders.slice();
       localOrders.forEach(function(lo) {
         var exists = merged.find(function(o) { return o.id === lo.id; });
@@ -1571,7 +1613,7 @@ async function saveToSupabase(order) {
         'Authorization': 'Bearer ' + SB_KEY,
         'Prefer': 'resolution=merge-duplicates,return=minimal'
       },
-      body: JSON.stringify(row)
+      body: JSON.stringify(cleanDeep(row))
     });
     if (!res.ok) {
       var err = await res.text();
@@ -1625,7 +1667,7 @@ async function _updateInSupabaseNow(order) {
         'Authorization': 'Bearer ' + SB_KEY,
         'Prefer': 'return=minimal'
       },
-      body: JSON.stringify(row)
+      body: JSON.stringify(cleanDeep(row))
     });
     if (!res.ok) {
       var err = await res.text();
@@ -1673,7 +1715,7 @@ var ST_EMOJIS = {
 };
 
 // ═══ DATA ═══
-var orders = JSON.parse(localStorage.getItem('po') || '[]');
+var orders = cleanDeep(JSON.parse(localStorage.getItem('po') || '[]'));
 var xizmatlar = [];
 var diagP = +(localStorage.getItem('pd') || 200000);
 var CODES = JSON.parse(localStorage.getItem('panda_codes') || '{"ad":"1111","op":"0000","rh":"0000"}');
@@ -2361,7 +2403,13 @@ window.onload = function() {
     else if (e.key === 'Backspace') lockDel();
   });
   var savedRole = null;
-  try { savedRole = localStorage.getItem('panda_session'); } catch(e) {}
+  try {
+    var sess = JSON.parse(localStorage.getItem('panda_session') || 'null');
+    if (sess && sess.role && sess.exp && Date.now() < sess.exp) savedRole = sess.role;
+    else if (localStorage.getItem('panda_session')) localStorage.removeItem('panda_session');
+  } catch(e) {
+    try { localStorage.removeItem('panda_session'); } catch(e2) {}
+  }
   if (savedRole && ['admin','operator','rahbar'].indexOf(savedRole) > -1) {
     unlock(savedRole);
   }
@@ -2404,18 +2452,84 @@ function updateLockDots() {
   }
 }
 
-function getCodes() { return {ad:'112233',op:'223344',rh:'334455'}; }
+// ═══ XAVFSIZLIK: PIN xeshlari (PIN o'zi kodda yozilmagan), urinishlarni cheklash ═══
+var PIN_HASH = {
+  admin:    'c77a1d79ef323a627b80c1ee681d07a452a14a8d1f75f80d874112cfcf3edc49',
+  operator: '0929bc9410e951d11d58ec39811e20650eaaff066f10bcc6e532c44c3073ed8a',
+  rahbar:   '0121d50d1f3db478a94598610140483d3d997751185fddfff1c4c73c048704b9'
+};
+var SESSION_HOURS = 12;      // sessiya muddati
+var MAX_PIN_TRIES = 5;       // shuncha xato urinishdan keyin bloklanadi
+var PIN_BLOCK_SEC = 60;      // blok muddati (soniya)
+
+function sha256(str) {
+  function rr(n, x) { return (x >>> n) | (x << (32 - n)); }
+  var K = [], H = [], i, j, p = 2, c = 0;
+  function isP(n) { for (var d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; }
+  function fr(x) { return ((x - Math.floor(x)) * 4294967296) | 0; }
+  while (c < 64) { if (isP(p)) { K[c] = fr(Math.pow(p, 1/3)); if (c < 8) H[c] = fr(Math.pow(p, 1/2)); c++; } p++; }
+  var b = unescape(encodeURIComponent(str)), l = b.length * 8, w = [];
+  var nWords = (((l + 64) >> 9) << 4) + 16;
+  for (i = 0; i < nWords; i++) w[i] = 0;
+  for (i = 0; i < b.length; i++) w[i >> 2] |= b.charCodeAt(i) << (24 - (i % 4) * 8);
+  w[l >> 5] |= 0x80 << (24 - l % 32);
+  w[(((l + 64) >> 9) << 4) + 15] = l;
+  for (j = 0; j < w.length; j += 16) {
+    var W = w.slice(j, j + 16), a = H.slice(0), t;
+    for (i = 0; i < 64; i++) {
+      if (i >= 16) {
+        var s0 = rr(7, W[i-15]) ^ rr(18, W[i-15]) ^ (W[i-15] >>> 3);
+        var s1 = rr(17, W[i-2]) ^ rr(19, W[i-2]) ^ (W[i-2] >>> 10);
+        W[i] = (W[i-16] + s0 + W[i-7] + s1) | 0;
+      }
+      var S1 = rr(6, a[4]) ^ rr(11, a[4]) ^ rr(25, a[4]);
+      var ch = (a[4] & a[5]) ^ (~a[4] & a[6]);
+      var t1 = (a[7] + S1 + ch + K[i] + W[i]) | 0;
+      var S0 = rr(2, a[0]) ^ rr(13, a[0]) ^ rr(22, a[0]);
+      var mj = (a[0] & a[1]) ^ (a[0] & a[2]) ^ (a[1] & a[2]);
+      var t2 = (S0 + mj) | 0;
+      a = [(t1 + t2) | 0, a[0], a[1], a[2], (a[3] + t1) | 0, a[4], a[5], a[6]];
+    }
+    for (i = 0; i < 8; i++) H[i] = (H[i] + a[i]) | 0;
+  }
+  var out = '';
+  for (i = 0; i < 8; i++) for (j = 3; j >= 0; j--) { t = (H[i] >> (j * 8)) & 255; out += (t < 16 ? '0' : '') + t.toString(16); }
+  return out;
+}
+
+function pinOk(role, pin) { return sha256('panda-v1:' + role + ':' + pin) === PIN_HASH[role]; }
+
+function getPinState() {
+  try { return JSON.parse(localStorage.getItem('panda_pin_state') || '{}'); } catch(e) { return {}; }
+}
+function setPinState(st) {
+  try { localStorage.setItem('panda_pin_state', JSON.stringify(st)); } catch(e) {}
+}
 
 function checkLock() {
-  var codes = getCodes();
-  if (lockRole === 'admin' && lockInput === codes.ad) {
-    unlock('admin');
-  } else if (lockRole === 'operator' && lockInput === codes.op) {
-    unlock('operator');
-  } else if (lockRole === 'rahbar' && lockInput === codes.rh) {
-    unlock('rahbar');
+  var st = getPinState();
+  var now = Date.now();
+  if (st.until && now < st.until) {
+    var left = Math.ceil((st.until - now) / 1000);
+    document.getElementById('lock-err').textContent = 'Juda kop xato urinish. ' + left + ' soniyadan keyin urinib koring.';
+    lockInput = '';
+    updateLockDots();
+    return;
+  }
+  if (pinOk(lockRole, lockInput)) {
+    setPinState({});
+    unlock(lockRole);
   } else {
-    document.getElementById('lock-err').textContent = 'Kod notogri! Qaytadan tering.';
+    var tries = (st.tries || 0) + 1;
+    var msg = 'Kod notogri! Qaytadan tering.';
+    if (tries >= MAX_PIN_TRIES) {
+      setPinState({tries: 0, until: now + PIN_BLOCK_SEC * 1000});
+      msg = 'Juda kop xato urinish. ' + PIN_BLOCK_SEC + ' soniya kuting.';
+    } else {
+      setPinState({tries: tries});
+      msg += ' (' + (MAX_PIN_TRIES - tries) + ' ta urinish qoldi)';
+    }
+    document.getElementById('lock-err').textContent = msg;
     lockInput = '';
     updateLockDots();
   }
@@ -2426,7 +2540,7 @@ function unlock(role) {
   lockInput = '';
   updateLockDots();
   document.getElementById('lock').classList.remove('on');
-  try { localStorage.setItem('panda_session', role); } catch(e) {}
+  try { localStorage.setItem('panda_session', JSON.stringify({role: role, exp: Date.now() + SESSION_HOURS*3600*1000})); } catch(e) {}
 
   var oldHdr = document.querySelector('.hdr');
   var oldNav = document.querySelector('.nav');
@@ -3293,6 +3407,7 @@ var curManba = 'mijoz';
 var curHolat = 'kutadi';
 
 function openAdminForm(){
+  fillFilialSelects();
   document.getElementById('formOv').classList.add('adm-on');
 }
 function closeAdminForm(){
@@ -3364,7 +3479,7 @@ function submitAdminForm(){
     tip: 'z1',
     ismi: ismi||'', tel: tel||'', mashina: mashina||'', raqam: raqam||'', muammo: muammo||'',
     vin: vin||'', salon: salon||'', voucher: '',
-    manba: curManba, mijoz_holati: curHolat, yili: yili||'', filial: 'asosiy',
+    manba: curManba, mijoz_holati: curHolat, yili: yili||'', filial: getNewFilial('fm-filial'),
     xizmatlar: [], xStr: '', zapchastlar: [], zT: 0, aktivatsiyalar: [],
     usta: '', ustalar: [],
     hasDiag: false, diagP: 0, diag: '',
@@ -3606,7 +3721,7 @@ function renderOpUstalar(){
 // ═══ YANGI ZAYAVKA ═══
 var opNfManba = 'mijoz';
 var opNfHolat = 'kutadi';
-function opOpenNewForm(){ document.getElementById('op-newFormOv').classList.add('op-on'); }
+function opOpenNewForm(){ fillFilialSelects(); document.getElementById('op-newFormOv').classList.add('op-on'); }
 function opCloseNewForm(){
   document.getElementById('op-newFormOv').classList.remove('op-on');
   ['op-nf-ismi','op-nf-tel','op-nf-mashina','op-nf-yili','op-nf-raqam','op-nf-vin','op-nf-salon','op-nf-muammo'].forEach(function(id){
@@ -3652,7 +3767,7 @@ function opSubmitNewForm(){
     tip: 'z1',
     ismi: ismi||'', tel: tel||'', mashina: mashina||'', raqam: raqam||'', muammo: muammo||'',
     vin: vin||'', salon: salon||'', voucher: '',
-    manba: opNfManba, mijoz_holati: opNfHolat, yili: yili||'', filial: 'asosiy',
+    manba: opNfManba, mijoz_holati: opNfHolat, yili: yili||'', filial: getNewFilial('op-nf-filial'),
     xizmatlar: [], xStr: '', zapchastlar: [], zT: 0, aktivatsiyalar: [],
     usta: '', ustalar: [],
     hasDiag: false, diagP: 0, diag: '',
