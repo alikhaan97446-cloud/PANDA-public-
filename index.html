@@ -926,7 +926,16 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
 
     <!-- FILIALLAR -->
     <div class="rh-page" id="rh-page-filiallar">
-      <div class="rh-topbar"><div><div class="rh-h1">Filiallar</div><div class="rh-sub">Har bir filial bo'yicha natijalar — batafsil ko'rish uchun qatorni bosing</div></div></div>
+      <div class="rh-topbar">
+        <div><div class="rh-h1">Filiallar</div><div class="rh-sub">Har bir filial bo'yicha natijalar — batafsil ko'rish uchun qatorni bosing</div></div>
+        <div class="rh-filters">
+          <select id="rh-filiallarDavr" onchange="renderRhFiliallarFull()">
+            <option value="today">Bugun</option><option value="yesterday">Kecha</option>
+            <option value="week">Shu hafta</option><option value="month">Shu oy</option>
+            <option value="lastmonth">O'tgan oy</option><option value="all" selected>Hammasi</option>
+          </select>
+        </div>
+      </div>
       <div class="rh-panel"><div class="rh-panel-body" style="padding-top:14px;"><table class="rh-mini" style="font-size:13px;" id="rh-filTableFull"></table></div></div>
     </div>
 
@@ -961,7 +970,16 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
 
     <!-- USTALAR -->
     <div class="rh-page" id="rh-page-ustalar">
-      <div class="rh-topbar"><div><div class="rh-h1">Ustalar hisoboti</div><div class="rh-sub">30% — har bir ustaga biriktirilgan xizmatlar bo'yicha</div></div></div>
+      <div class="rh-topbar">
+        <div><div class="rh-h1">Ustalar hisoboti</div><div class="rh-sub">30% — har bir ustaga biriktirilgan xizmatlar bo'yicha</div></div>
+        <div class="rh-filters">
+          <select id="rh-ustaDavr" onchange="renderRhUstalarFull()">
+            <option value="today">Bugun</option><option value="yesterday">Kecha</option>
+            <option value="week">Shu hafta</option><option value="month">Shu oy</option>
+            <option value="lastmonth">O'tgan oy</option><option value="all" selected>Hammasi</option>
+          </select>
+        </div>
+      </div>
       <div class="rh-usta-cards" id="rh-ustaCardsFull"></div>
     </div>
 
@@ -3567,8 +3585,8 @@ function rhParseDate(s){
   if(!m) return null;
   return new Date(+m[3], +m[2]-1, +m[1]);
 }
-function rhInPeriod(o){
-  var period = (document.getElementById('rh-filDavr')||{}).value || 'all';
+function rhInPeriod(o, selId){
+  var period = (document.getElementById(selId||'rh-filDavr')||{}).value || 'all';
   if(period==='all') return true;
   var d = o.ts ? new Date(o.ts) : rhParseDate(o.sana||o.vaqt);
   if(!d) return true;
@@ -3714,7 +3732,7 @@ function rhFilTableRows(list){
   return '<thead><tr><th>Filial</th><th>Soni</th><th>Xizmat</th><th>Zapchast</th><th>Jami</th></tr></thead><tbody>'+rows+'</tbody>';
 }
 function renderRhFilTable(){ document.getElementById('rh-filTable').innerHTML = rhFilTableRows(rhDashboardOrders()); }
-function renderRhFiliallarFull(){ document.getElementById('rh-filTableFull').innerHTML = rhFilTableRows(rhActiveOrders()); }
+function renderRhFiliallarFull(){ document.getElementById('rh-filTableFull').innerHTML = rhFilTableRows(rhActiveOrders().filter(function(o){return rhInPeriod(o,'rh-filiallarDavr');})); }
 
 function renderRhGarajDonut(){
   var act = rhDashboardOrders();
@@ -3755,7 +3773,7 @@ function rhUstaTableRows(list){
 function renderRhUstaTable(){ document.getElementById('rh-ustaTable').innerHTML = rhUstaTableRows(rhDashboardOrders()); }
 
 function renderRhUstalarFull(){
-  var stats = rhUstaShares(rhActiveOrders());
+  var stats = rhUstaShares(rhActiveOrders().filter(function(o){return rhInPeriod(o,'rh-ustaDavr');}));
   var activeNames = RH_USTALAR.filter(function(x){return x.faol;}).map(function(x){return x.ism;});
   var names = activeNames.concat(Object.keys(stats).filter(function(n){return activeNames.indexOf(n)===-1;}));
   names.forEach(function(n){ if(!stats[n]) stats[n]={asosiy:0,yordamchi:0,xSum:0,share:0}; });
