@@ -871,6 +871,7 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
     </div>
     <nav class="rh-nav">
       <div class="rh-nlink rh-on" data-p="dashboard" onclick="rhGo('dashboard',this)"><span class="rh-ic">🏠</span> Dashboard</div>
+      <div class="rh-nlink" data-p="zayavkalar" onclick="rhGo('zayavkalar',this)"><span class="rh-ic">📋</span> Zayavkalar</div>
       <div class="rh-nlink" data-p="filiallar" onclick="rhGo('filiallar',this)"><span class="rh-ic">🏢</span> Filiallar</div>
       <div class="rh-nlink" data-p="ustalar" onclick="rhGo('ustalar',this)"><span class="rh-ic">👨‍🔧</span> Ustalar</div>
       <div class="rh-nlink" data-p="hisobotlar" onclick="rhGo('hisobotlar',this)"><span class="rh-ic">📊</span> Hisobotlar</div>
@@ -926,8 +927,31 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
       </div>
 
       <div class="rh-audit-panel">
-        <div class="rh-panel-hd" style="padding:0 0 12px;border:none;"><h3>So'nggi faoliyat (Audit / Tarix)</h3><a onclick="rhGo('audit', document.querySelector('.rh-nlink[data-p=audit]'))">Barchasini ko'rish</a></div>
-        <div id="rh-auditRecent"></div>
+        <div class="rh-panel-hd" style="padding:0 0 12px;border:none;"><h3>So'nggi zayavkalar</h3><a onclick="rhGo('zayavkalar', document.querySelector('.rh-nlink[data-p=zayavkalar]'))">Barchasini ko'rish</a></div>
+        <div id="rh-recentOrders"></div>
+      </div>
+    </div>
+
+    <!-- ZAYAVKALAR (barcha filiallar) -->
+    <div class="rh-page" id="rh-page-zayavkalar">
+      <div class="rh-topbar">
+        <div><div class="rh-h1">Zayavkalar</div><div class="rh-sub">Barcha filiallar bo'yicha zayavkalar ro'yxati — Rahbar bu yerda faqat nazorat qiladi, tahrirlash yo'q</div></div>
+      </div>
+      <div class="rh-panel">
+        <div style="display:flex;gap:10px;padding:14px 16px;border-bottom:1.5px solid var(--line);flex-wrap:wrap;">
+          <input id="rh-zv-search" oninput="renderRhZayavkalarTable()" placeholder="🔍 Qidirish (ism, tel, raqam, VIN, ID...)" style="flex:1;min-width:180px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;font-family:Nunito,sans-serif;font-size:12.5px;background:var(--cream);">
+          <select id="rh-zv-status" onchange="renderRhZayavkalarTable()" style="padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;font-family:Nunito,sans-serif;font-size:12.5px;background:var(--cream);">
+            <option value="">Barcha statuslar</option>
+            <option value="Yangi">Yangi qabul</option><option value="Diagnostika">Diagnostika</option>
+            <option value="Kelishildi">Kelishildi</option><option value="Jarayonda">Jarayonda</option>
+            <option value="Yakun">To'lov kutilmoqda</option><option value="Tolandi">To'landi</option>
+            <option value="Bekor">Xizmat ko'rsatilmadi</option>
+          </select>
+          <select id="rh-zv-usta" onchange="renderRhZayavkalarTable()" style="padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;font-family:Nunito,sans-serif;font-size:12.5px;background:var(--cream);">
+            <option value="">Barcha ustalar</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto;"><table class="rh-full" style="min-width:1400px;" id="rh-zv-table"></table></div>
       </div>
     </div>
 
@@ -3620,6 +3644,7 @@ function rhGo(p, el){
   if(pg) pg.classList.add('rh-on');
   if(el) el.classList.add('rh-on');
   document.getElementById('rh-sidebar').classList.remove('rh-open');
+  if(p==='zayavkalar') renderRhZayavkalarTable();
   if(p==='filiallar') renderRhFiliallarFull();
   if(p==='ustalar') renderRhUstalarFull();
   if(p==='audit') renderRhAuditFull();
@@ -3649,7 +3674,56 @@ function renderRhSozlamalar(){
 }
 
 function renderRhAll(){
-  renderRhKPI(); renderRhFin(); renderRhFilTable(); renderRhGarajDonut(); renderRhUstaTable(); renderRhAuditRecent();
+  renderRhKPI(); renderRhFin(); renderRhFilTable(); renderRhGarajDonut(); renderRhUstaTable(); renderRhRecentOrders();
+}
+
+function renderRhRecentOrders(){
+  var el = document.getElementById('rh-recentOrders');
+  if (!el) return;
+  var list = rhActiveOrders().slice().sort(function(a,b){ return (b.ts||0)-(a.ts||0); }).slice(0,8);
+  if (!list.length) { el.innerHTML = '<div class="rh-empty-box"><div class="rh-eic">📋</div><p>Zayavka topilmadi</p></div>'; return; }
+  el.innerHTML = '<table class="rh-mini" style="font-size:12.5px;"><thead><tr><th>ID</th><th>Vaqt</th><th>Mijoz</th><th>Avtomobil</th><th>Status</th><th>Jami</th><th></th></tr></thead><tbody>'+
+    list.map(function(o){
+      return '<tr><td class="rh-idc" style="font-family:Space Mono,monospace;color:var(--yellow-deep);">'+o.id+'</td>'+
+        '<td>'+(o.sana||o.vaqt||'—')+'</td><td><b>'+(o.ismi||'—')+'</b></td><td>'+(o.mashina||'—')+'</td>'+
+        '<td><span class="rh-badge '+(RH_LABELS[o.status]?RH_LABELS[o.status].c:'')+'">'+(RH_LABELS[o.status]?RH_LABELS[o.status].l:o.status)+'</span></td>'+
+        '<td><b>'+fmt(o.jami||0)+'</b></td>'+
+        '<td><button class="rh-viewbtn" onclick="openRhDetail(\''+o.id+'\')">👁</button></td></tr>';
+    }).join('')+'</tbody></table>';
+}
+
+function renderRhZayavkalarTable(){
+  var q = (document.getElementById('rh-zv-search').value||'').toLowerCase();
+  var stF = document.getElementById('rh-zv-status').value;
+  var ustaF = document.getElementById('rh-zv-usta').value;
+  var uSel = document.getElementById('rh-zv-usta');
+  if (uSel && uSel.options.length <= 1) {
+    uSel.innerHTML = '<option value="">Barcha ustalar</option>' + USTALAR_LIST.map(function(u){ return '<option value="'+u+'">'+u+'</option>'; }).join('');
+  }
+  var list = rhActiveOrders().filter(function(o){
+    var m = !q || (o.ismi||'').toLowerCase().indexOf(q)>-1 || (o.tel||'').indexOf(q)>-1 || (o.raqam||'').toLowerCase().indexOf(q)>-1 || (o.vin||'').toLowerCase().indexOf(q)>-1 || String(o.id).toLowerCase().indexOf(q)>-1;
+    var ms = !stF || o.status===stF || (stF==='Bekor' && o.status==='BekorTolandi');
+    var mu = !ustaF || (o.xizmatlar||[]).some(function(x){return x.usta===ustaF;});
+    return m && ms && mu;
+  }).sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
+  var rows = list.map(function(o){
+    var ustalar = (o.xizmatlar||[]).map(function(x){return x.usta;}).filter(function(v,i,a){return v && a.indexOf(v)===i;});
+    var tolovHolati = (o.status==='Tolandi'||o.status==='BekorTolandi') ? "✅ To'langan" : (o.status==='Yakun'?"⏳ Kutilmoqda":'—');
+    return '<tr>'+
+      '<td class="rh-idc" style="font-family:Space Mono,monospace;color:var(--yellow-deep);">'+o.id+'</td>'+
+      '<td>'+(o.sana||o.vaqt||'—')+'</td><td><b>'+(o.ismi||'—')+'</b></td><td>'+(o.tel?'+'+o.tel:'—')+'</td>'+
+      '<td>'+rhManbaLabel(o.manba)+'</td><td>'+(o.filial||'Belgilanmagan')+'</td>'+
+      '<td>'+(o.mashina||'—')+'</td><td>'+(o.raqam||'—')+'</td>'+
+      '<td><span class="rh-badge '+(RH_LABELS[o.status]?RH_LABELS[o.status].c:'')+'">'+(RH_LABELS[o.status]?RH_LABELS[o.status].l:o.status)+'</span></td>'+
+      '<td>'+(ustalar.join(', ')||'—')+'</td>'+
+      '<td><b>'+fmt(o.jami||0)+'</b></td>'+
+      '<td>'+(o.tolov||'—')+'</td><td>'+tolovHolati+'</td>'+
+      '<td><button class="rh-viewbtn" onclick="openRhDetail(\''+o.id+'\')">👁 Ko\'rish</button></td>'+
+    '</tr>';
+  }).join('') || '<tr><td colspan="14"><div class="rh-empty-box"><div class="rh-eic">📋</div><p>Bu filtrga mos zayavka topilmadi</p></div></td></tr>';
+  document.getElementById('rh-zv-table').innerHTML =
+    '<thead><tr><th>ID</th><th>Kelgan vaqt</th><th>Mijoz</th><th>Telefon</th><th>Manba</th><th>Filial</th><th>Avtomobil</th><th>Raqam</th><th>Status</th><th>Usta(lar)</th><th>Jami</th><th>To\'lov turi</th><th>To\'lov holati</th><th></th></tr></thead>'+
+    '<tbody>'+rows+'</tbody>';
 }
 
 function renderRhKPI(){
