@@ -735,7 +735,7 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
       <div class="op-nlink op-on" data-p="zayavkalar" onclick="opGo('zayavkalar',this)"><span class="op-ic">📝</span> Zayavkalar</div>
       <div class="op-nlink" data-p="bugungi" onclick="opGo('bugungi',this)"><span class="op-ic">📅</span> Bugungi ishlar</div>
       <div class="op-nlink" data-p="ustalar" onclick="opGo('ustalar',this)"><span class="op-ic">👨‍🔧</span> Ustalar</div>
-      <div class="op-nlink" data-p="hisobotlar" onclick="opGo('hisobotlar',this)"><span class="op-ic">📊</span> Hisobotlar</div>
+      <div class="op-nlink" data-p="ogohlantirish" onclick="opGo('ogohlantirish',this)"><span class="op-ic">🔔</span> Ogohlantirishlar</div>
       <div class="op-nlink" data-p="profil" onclick="opGo('profil',this)"><span class="op-ic">👤</span> Profil</div>
     </nav>
     <div class="op-sidebar-foot">
@@ -791,13 +791,10 @@ table.rh-full td{padding:12px 14px;font-size:12.5px;border-bottom:1px solid var(
       <div class="op-usta-cards" id="op-ustaCards"></div>
     </div>
 
-    <div class="op-page" id="op-page-hisobotlar">
-      <div class="op-topbar"><div><div class="op-h1">Hisobotlar</div><div class="op-sub">Tez kunda — hozircha Rahbar bo'limida tayyorlanadi</div></div></div>
-      <div class="op-hb-cards">
-        <div class="op-hb-card" onclick="toast('📊 Bu hisobot hali ishlab chiqilmoqda')"><div class="op-hb-ic">📊</div><div class="op-hb-nm">Kundalik hisobot</div><div class="op-hb-sub">Tez kunda</div></div>
-        <div class="op-hb-card" onclick="toast('📅 Bu hisobot hali ishlab chiqilmoqda')"><div class="op-hb-ic">📅</div><div class="op-hb-nm">Oylik hisobot</div><div class="op-hb-sub">Tez kunda</div></div>
-        <div class="op-hb-card" onclick="toast('👨‍🔧 Bu hisobot hali ishlab chiqilmoqda')"><div class="op-hb-ic">👨‍🔧</div><div class="op-hb-nm">Ustalar hisoboti</div><div class="op-hb-sub">Tez kunda</div></div>
-      </div>
+    <div class="op-page" id="op-page-ogohlantirish">
+      <div class="op-topbar"><div><div class="op-h1">Ogohlantirishlar</div><div class="op-sub">Diqqat talab qiladigan zayavkalar soni</div></div></div>
+      <div id="op-ogoBanner"></div>
+      <div class="op-stats" id="op-ogoCards"></div>
     </div>
 
     <div class="op-page" id="op-page-profil">
@@ -3443,6 +3440,37 @@ function opGo(p, el){
   document.getElementById('op-sidebar').classList.remove('op-open');
   if (p==='ustalar') renderOpUstalar();
   if (p==='bugungi') renderOpToday();
+  if (p==='ogohlantirish') renderOpOgohlantirish();
+}
+
+function renderOpOgohlantirish(){
+  var list = opActiveOrders();
+  var now = Date.now();
+  var c = {Yangi:0,Diagnostika:0,Kelishildi:0,Jarayonda:0,Yakun:0};
+  var eskiYangi = 0; // 1 kundan ko'p turgan "Yangi" zayavkalar
+  list.forEach(function(o){
+    if (c[o.status]!==undefined) c[o.status]++;
+    if (o.status==='Yangi' && o.ts && (now-o.ts) > 86400000) eskiYangi++;
+  });
+  var bannerEl = document.getElementById('op-ogoBanner');
+  if (bannerEl) {
+    if (c.Yangi > 0) {
+      bannerEl.innerHTML = '<div style="background:#FFF3E0;border:1.5px solid #FFB74D;border-radius:14px;padding:16px 18px;margin-bottom:18px;font-weight:800;color:#E65100;">⚠️ '+c.Yangi+" ta zayavka \"Yangi qabul\" holatida qolib ketgan"+(eskiYangi>0?' (shundan '+eskiYangi+" tasi 1 kundan ko'p) ":' ')+'— zudlik bilan ko\'rib chiqing!</div>';
+    } else {
+      bannerEl.innerHTML = '<div style="background:#E8F5E9;border:1.5px solid #A5D6A7;border-radius:14px;padding:16px 18px;margin-bottom:18px;font-weight:800;color:#2E7D32;">✅ "Yangi qabul" holatida kutayotgan zayavka yo\'q.</div>';
+    }
+  }
+  var cards = [
+    {ic:'🆕',v:c.Yangi,l:'Yangi qabul (ko\'rilmagan)'},
+    {ic:'🔍',v:c.Diagnostika,l:'Diagnostikada'},
+    {ic:'🤝',v:c.Kelishildi,l:'Kelishildi (boshlanmagan)'},
+    {ic:'🔧',v:c.Jarayonda,l:'Jarayonda'},
+    {ic:'⏳',v:c.Yakun,l:"To'lov kutilmoqda"}
+  ];
+  var g = document.getElementById('op-ogoCards');
+  if (g) g.innerHTML = cards.map(function(x){
+    return '<div class="op-stat"><div class="op-sic">'+x.ic+'</div><div class="op-sval">'+x.v+'</div><div class="op-slbl">'+x.l+'</div></div>';
+  }).join('');
 }
 
 // ═══ STATS ═══
